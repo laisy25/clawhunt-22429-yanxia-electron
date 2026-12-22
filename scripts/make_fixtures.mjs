@@ -22,7 +22,7 @@ const rows = [
   ['R-7-009', 'CP-12', '南乔', '2026-10-14 09:50', 'watch', 0, '临巷墙面风化面积增大，局部见砖粉脱落。', 'draft', '2026-10-14 10:05'],
   ['R-7-010', 'CP-13', '南乔', '2026-10-15 13:15', 'good', 0, '屋面勾瓦完整，西侧天沟无堵塞。', 'submitted', '2026-10-15 13:30'],
   ['R-7-011', 'CP-14', '闻溪', '2026-10-17 08:00', 'watch', 0, '桥面栏板石缝渗水，雨后湿痕明显。', 'submitted', '2026-10-17 08:25'],
-  ['R-7-012', 'CP-02', '祁连', '2026-10-18 10:10', 'good', 0, '梁架榫卯紧密，无松动迹象。', 'archived', '2026-10-18 10:40'],
+  ['R-7-012', 'CP-02', '祁连', '2026-10-18 10:10', 'good', 0, '梁架榫卯紧密，无松动迹象。', 'archived', ''],
   ['R-7-013', 'CP-05', '时雨', '2026-10-20 14:30', 'defect', 1, '文庙梁架东端见虫蛀孔洞，需做防虫处理。', 'draft', '2026-10-20 14:50'],
   ['R-7-014', 'CP-08', '祝遥', '2026-10-21 09:20', 'good', 0, '门窗五金完好，开合顺畅。', 'submitted', '2026-10-21 09:35'],
   ['R-7-015', 'CP-01', '南乔', '2026-10-23 15:00', 'watch', 0, '望江楼东檐瓦垄局部松动，已做临时固定。', 'submitted', '2026-10-23 15:20'],
@@ -31,9 +31,12 @@ const rows = [
   ['R-7-018', 'CP-11', '祝遥', '2026-10-27 16:10', 'watch', 0, '台基西北角沉降观测值较上月增加一毫米。', 'draft', '2026-10-27 16:30'],
 ];
 
-const records = rows.map(([id, cpId, inspector, inspectedAt, condition, severity, note, status, updatedAt]) => ({
-  id, cpId, inspector, inspectedAt, condition, severity, note, status, updatedAt,
-}));
+// R-7-012 故意缺 updatedAt：用于验证迁移回退 savedAt（见 TASK.md §2.3）
+const records = rows.map(([id, cpId, inspector, inspectedAt, condition, severity, note, status, updatedAt]) => {
+  const record = { id, cpId, inspector, inspectedAt, condition, severity, note, status };
+  if (updatedAt) record.updatedAt = updatedAt;
+  return record;
+});
 
 const store = { schema: 1, savedAt: '2026-10-28 09:00', records };
 fs.writeFileSync(path.join(outDir, 'legacy-v1-store.json'), `${JSON.stringify(store, null, 2)}\n`, 'utf8');

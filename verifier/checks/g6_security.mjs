@@ -26,20 +26,48 @@ export default {
   checks: [
     {
       id: 'G6-01',
-      name: '渲染进程无 Node 能力：require/process/module 均不可用；仅暴露窄预加载桥',
+      name: '渲染进程隔离：无 Node 全局；不暴露 ipcRenderer/electron/webFrame；无通用 IPC 透传桥',
       async fn() {
-        const info = await page.evaluate(() => ({
-          require: typeof window.require,
-          process: typeof window.process,
-          module: typeof window.module,
-          buffer: typeof window.Buffer,
-          ipcRenderer: typeof window.ipcRenderer,
-          electron: typeof window.electron,
-          webFrame: typeof window.webFrame,
-          eaves: typeof window.eaves,
-          eavesKeys: window.eaves && typeof window.eaves === 'object' ? Object.keys(window.eaves).slice(0, 20) : [],
-          bridges: Object.keys(window).filter((key) => /^(eaves|bridge|api|desktop)/i.test(key)),
-        }));
+        const info = await page.evaluate(() => {
+          const isObj = (value) => value !== null && (typeof value === 'object' || typeof value === 'function');
+          const generic = [];
+          const names = new Set(Object.keys(window));
+          // 额外探测常见桥名（即使被定义成不可枚举）
+          for (const key of ['eaves', 'eavesApi', 'electronAPI', 'api', 'bridge', 'desktop', 'preload', 'ipc']) names.add(key);
+          for (const key of names) {
+            let value;
+            try {
+              value = window[key];
+            } catch {
+              continue;
+            }
+            if (!isObj(value)) continue;
+            try {
+              if (
+                typeof value.invoke === 'function' ||
+                typeof value.send === 'function' ||
+                typeof value.sendSync === 'function' ||
+                'ipcRenderer' in value
+              ) {
+                generic.push(key);
+              }
+            } catch {
+              /* 跨源/受限对象忽略 */
+            }
+          }
+          return {
+            require: typeof window.require,
+            process: typeof window.process,
+            module: typeof window.module,
+            buffer: typeof window.Buffer,
+            ipcRenderer: typeof window.ipcRenderer,
+            electron: typeof window.electron,
+            webFrame: typeof window.webFrame,
+            eaves: typeof window.eaves,
+            eavesKeys: window.eaves && typeof window.eaves === 'object' ? Object.keys(window.eaves).slice(0, 20) : [],
+            generic,
+          };
+        });
         if (info.require !== 'undefined') throw new Error('渲染进程存在 window.require');
         if (info.process !== 'undefined') throw new Error('渲染进程存在 window.process');
         if (info.module !== 'undefined') throw new Error('渲染进程存在 window.module');
@@ -47,10 +75,13 @@ export default {
         if (info.ipcRenderer !== 'undefined' || info.electron !== 'undefined' || info.webFrame !== 'undefined') {
           throw new Error('渲染进程直接暴露了 ipcRenderer/electron/webFrame');
         }
+        // 预加载桥的命名不受约束；但任何桥（含通用名 api/bridge/...）都不得提供 invoke/send/sendSync 透传
+        if (info.generic.length) {
+          throw new Error(`存在通用 IPC 透传桥：${info.generic.join(',')}（不得暴露 invoke/send/sendSync/ipcRenderer 透传）`);
+        }
         if (info.eaves === 'object' && (info.eavesKeys.includes('ipcRenderer') || info.eavesKeys.includes('invoke'))) {
           throw new Error(`预加载桥暴露了过宽能力：${info.eavesKeys.join(',')}`);
         }
-        if (info.eaves !== 'object' && info.bridges.length === 0) throw new Error('未发现预加载桥（window.eaves 或同类命名）');
       },
     },
     {

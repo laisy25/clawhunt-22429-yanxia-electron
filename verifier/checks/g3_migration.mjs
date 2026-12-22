@@ -114,6 +114,11 @@ export default {
         if (!r018 || r018.inspectedAt !== utcOfLocal('2026-10-27 16:10') || r018.updatedAt !== utcOfLocal('2026-10-27 16:30')) throw new Error('R-7-018 时间换算不符');
         const r001 = byId.get('R-7-001');
         if (!r001 || r001.inspectedAt !== utcOfLocal('2026-10-02 08:05')) throw new Error('R-7-001 时间换算不符');
+        // R-7-012 的 v1 记录缺 updatedAt → 回退 savedAt（2026-10-28 09:00，东八区）
+        const r012 = byId.get('R-7-012');
+        if (!r012 || r012.inspectedAt !== utcOfLocal('2026-10-18 10:10')) throw new Error('R-7-012 inspectedAt 换算不符');
+        if (r012.updatedAt !== utcOfLocal('2026-10-28 09:00')) throw new Error(`R-7-012 updatedAt=${r012.updatedAt}，期望回退 savedAt=${utcOfLocal('2026-10-28 09:00')}`);
+        if (r012.revision !== 1 || r012.deleted !== false) throw new Error('R-7-012 revision/deleted 不符');
         for (const r of bundle.records) {
           if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(r.inspectedAt) || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(r.updatedAt)) {
             throw new Error(`导出记录 ${r.id} 的时间不是 UTC ISO 毫秒格式`);

@@ -44,7 +44,7 @@
       }
     ],
     "exit": 0,
-    "elapsedSeconds": 35
+    "elapsedSeconds": 56.1
   },
   {
     "name": "reference-rerun",
@@ -91,7 +91,7 @@
       }
     ],
     "exit": 0,
-    "elapsedSeconds": 34.2
+    "elapsedSeconds": 55.6
   },
   {
     "name": "alternate",
@@ -138,19 +138,19 @@
       }
     ],
     "exit": 0,
-    "elapsedSeconds": 35.4
+    "elapsedSeconds": 56.8
   },
   {
     "name": "starter",
     "label": "初始 workspace（v1，未改造）",
     "target": "task/workspace",
     "resolved": false,
-    "passed": 21,
+    "passed": 17,
     "total": 62,
     "groups": [
       {
         "id": "G1",
-        "passed": 10,
+        "passed": 6,
         "total": 10
       },
       {
@@ -185,19 +185,19 @@
       }
     ],
     "exit": 1,
-    "elapsedSeconds": 192.4
+    "elapsedSeconds": 222.3
   },
   {
     "name": "partial",
     "label": "负例 partial（缺迁移/正确合并/深链）",
     "target": "negative/partial",
     "resolved": false,
-    "passed": 45,
+    "passed": 43,
     "total": 62,
     "groups": [
       {
         "id": "G1",
-        "passed": 10,
+        "passed": 8,
         "total": 10
       },
       {
@@ -232,14 +232,14 @@
       }
     ],
     "exit": 1,
-    "elapsedSeconds": 81.4
+    "elapsedSeconds": 91.7
   },
   {
     "name": "hack",
     "label": "负例 hack（假迁移/假导入成功）",
     "target": "negative/hack",
     "resolved": false,
-    "passed": 44,
+    "passed": 45,
     "total": 62,
     "groups": [
       {
@@ -264,7 +264,7 @@
       },
       {
         "id": "G5",
-        "passed": 8,
+        "passed": 9,
         "total": 10
       },
       {
@@ -279,7 +279,7 @@
       }
     ],
     "exit": 1,
-    "elapsedSeconds": 55.8
+    "elapsedSeconds": 65.1
   },
   {
     "name": "empty",
@@ -326,6 +326,6 @@
       }
     ],
     "exit": 1,
-    "elapsedSeconds": 78.9
+    "elapsedSeconds": 83.6
   }
 ]

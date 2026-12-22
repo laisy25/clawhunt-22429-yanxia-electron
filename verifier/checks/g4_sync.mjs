@@ -28,7 +28,7 @@ function fileMap() {
     revive: writeTempFile(bundleDir, 'revive-002.eaves', bundleRevive002()),
     empty: writeTempFile(bundleDir, 'empty.eaves', { schema: 2, app: 'eaves', records: [] }),
   };
-  for (const kind of ['parse', 'schema-version', 'schema-records', 'record-condition', 'record-time', 'record-severity', 'record-extra-missing', 'dup', 'atomic']) {
+  for (const kind of ['parse', 'schema-version', 'schema-records', 'record-condition', 'record-time', 'record-severity', 'record-extra-missing', 'record-id', 'record-inspector', 'record-note', 'record-checkpoint', 'record-deleted', 'record-updated', 'dup', 'atomic']) {
     map[kind] = writeTempFile(bundleDir, `invalid-${kind}.eaves`, bundleInvalid(kind));
   }
   return map;
@@ -279,6 +279,12 @@ export default {
         await importError(files['record-time'], 'E_BUNDLE_RECORD');
         await importError(files['record-severity'], 'E_BUNDLE_RECORD');
         await importError(files['record-extra-missing'], 'E_BUNDLE_RECORD');
+        await importError(files['record-id'], 'E_BUNDLE_RECORD');
+        await importError(files['record-inspector'], 'E_BUNDLE_RECORD');
+        await importError(files['record-note'], 'E_BUNDLE_RECORD');
+        await importError(files['record-checkpoint'], 'E_BUNDLE_RECORD');
+        await importError(files['record-deleted'], 'E_BUNDLE_RECORD');
+        await importError(files['record-updated'], 'E_BUNDLE_RECORD');
         await importError(files.dup, 'E_BUNDLE_DUP');
         await sleep(150);
         if ((await currentRecordsSnapshot()) !== before) throw new Error('坏包导入后数据发生变化');

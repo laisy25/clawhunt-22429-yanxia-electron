@@ -131,8 +131,7 @@
       "condition": "good",
       "severity": 0,
       "note": "梁架榫卯紧密，无松动迹象。",
-      "status": "archived",
-      "updatedAt": "2026-10-18 10:40"
+      "status": "archived"
     },
     {
       "id": "R-7-013",

@@ -278,7 +278,10 @@ export default {
         }
         await resetFilters(page, 12);
         const t0 = Date.now();
-        await click(page, tid('record-row-R-2026-007'));
+        await page.evaluate(() => {
+          const row = document.querySelector('[data-testid="record-row-R-2026-007"]');
+          if (row) row.click();
+        });
         await waitFn(page, () => {
           const el = document.querySelector('[data-testid="detail-id"]');
           return el && el.textContent.trim() === 'R-2026-007' && !document.querySelector('[data-testid="detail-panel"]').hidden;
@@ -304,7 +307,11 @@ export default {
             const el = document.querySelector(`[data-testid="${id}"]`);
             if (!el) return null;
             const labels = el.labels ? Array.from(el.labels).map((l) => l.textContent.trim()).join(' ') : '';
-            return (el.getAttribute('aria-label') || labels || '').trim();
+            const labelledby = el.getAttribute('aria-labelledby');
+            const refText = labelledby
+              ? labelledby.split(/\s+/).map((ref) => { const node = document.getElementById(ref); return node ? node.textContent.trim() : ''; }).join(' ')
+              : '';
+            return (el.getAttribute('aria-label') || refText || labels || '').trim();
           };
           const dialog = document.querySelector('[data-testid="record-dialog"]');
           const labelledby = dialog.getAttribute('aria-labelledby');
@@ -326,8 +333,8 @@ export default {
               severity: labelOf('input-severity'),
               note: labelOf('input-note'),
             },
-            detailLabel: document.querySelector('[data-testid="detail-panel"]').getAttribute('aria-label'),
-            statsLabel: document.querySelector('[data-testid="stats"]').getAttribute('aria-label'),
+            detailLabel: labelOf('detail-panel'),
+            statsLabel: labelOf('stats'),
           };
         });
         for (const key of ['search', 'theme', 'shortcuts']) {

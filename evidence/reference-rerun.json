@@ -2,8 +2,9 @@
   "tool": "yanxia-verifier",
   "task": "clawhunt-22429",
   "target": "C:\\Users\\36315\\Documents\\deepseek-harness\\default-workspace\\deliveries\\clawhunt-22429\\solution",
-  "startedAt": "2026-12-22T09:29:53.401Z",
-  "durationMs": 33868,
+  "startedAt": "2026-12-22T10:39:14.851Z",
+  "durationMs": 55159,
+  "partial": false,
   "total": 62,
   "passed": 62,
   "failed": 0,
@@ -19,70 +20,70 @@
           "id": "G1-01",
           "name": "初始加载：12 条演示记录倒序 + 统计 12/4/3/7",
           "status": "PASS",
-          "ms": 10,
+          "ms": 47,
           "error": null
         },
         {
           "id": "G1-02",
           "name": "站点筛选 S-01 → 3 条，统计不随筛选变化",
           "status": "PASS",
-          "ms": 28,
+          "ms": 139,
           "error": null
         },
         {
           "id": "G1-03",
           "name": "状况+状态筛选可叠加：隐患 4 条；隐患+草稿 1 条",
           "status": "PASS",
-          "ms": 69,
+          "ms": 109,
           "error": null
         },
         {
           "id": "G1-04",
           "name": "搜索：巡检人「顾青梧」→ 2 条；备注「椽头」→ 1 条",
           "status": "PASS",
-          "ms": 31,
+          "ms": 40,
           "error": null
         },
         {
           "id": "G1-05",
           "name": "新建草稿：自动编号、字段回显、统计 +1",
           "status": "PASS",
-          "ms": 136,
+          "ms": 153,
           "error": null
         },
         {
           "id": "G1-06",
           "name": "表单校验：缺巡检人 / 隐患严重度为 0 均被拦截且不落库",
           "status": "PASS",
-          "ms": 126,
+          "ms": 132,
           "error": null
         },
         {
           "id": "G1-07",
           "name": "编辑草稿生效；已提交记录 edit/delete/submit 禁用、可归档",
           "status": "PASS",
-          "ms": 89,
+          "ms": 112,
           "error": null
         },
         {
           "id": "G1-08",
           "name": "提交规则：隐患短备注被拒且保持草稿；补足后可提交；草稿→已提交",
           "status": "PASS",
-          "ms": 193,
+          "ms": 234,
           "error": null
         },
         {
           "id": "G1-09",
           "name": "归档与删除：已提交可归档；仅草稿可删除；归档只读",
           "status": "PASS",
-          "ms": 99,
+          "ms": 136,
           "error": null
         },
         {
           "id": "G1-10",
           "name": "重启持久化：新建/编辑/提交/归档/删除全部保留",
           "status": "PASS",
-          "ms": 1010,
+          "ms": 1394,
           "error": null
         }
       ]
@@ -97,21 +98,21 @@
           "id": "G2-01",
           "name": "macOS 菜单结构：应用菜单 + 文件/编辑/查看/窗口/帮助与角色/加速键",
           "status": "PASS",
-          "ms": 6,
+          "ms": 7,
           "error": null
         },
         {
           "id": "G2-02",
           "name": "macOS 快捷键说明：⌘N/⌘F/⌘I/⌘E/⌘/ 与 Esc，Esc 关闭后焦点回退",
           "status": "PASS",
-          "ms": 57,
+          "ms": 59,
           "error": null
         },
         {
           "id": "G2-03",
           "name": "macOS open-url 深链：事件被 preventDefault，定位到对应记录",
           "status": "PASS",
-          "ms": 15,
+          "ms": 16,
           "error": null
         },
         {
@@ -123,65 +124,65 @@
         },
         {
           "id": "G2-05",
-          "name": "macOS 外观菜单：深色/浅色/跟随系统联动 nativeTheme 与 radio 选中态",
+          "name": "macOS 外观菜单：深色/浅色/跟随系统联动 nativeTheme 与 radio 选中态；theme-toggle 循环",
           "status": "PASS",
-          "ms": 45,
+          "ms": 816,
           "error": null
         },
         {
           "id": "G2-06",
           "name": "macOS 关闭窗口不退出；activate 后重建窗口并保留数据",
           "status": "PASS",
-          "ms": 1138,
+          "ms": 1176,
           "error": null
         },
         {
           "id": "G2-07",
           "name": "Linux 菜单结构：无应用菜单，退出在文件菜单，关于在帮助菜单",
           "status": "PASS",
-          "ms": 861,
+          "ms": 1690,
           "error": null
         },
         {
           "id": "G2-08",
           "name": "Linux 关闭最后一个窗口即退出",
           "status": "PASS",
-          "ms": 873,
+          "ms": 1843,
           "error": null
         },
         {
           "id": "G2-09",
           "name": "未设置 EAVES_PLATFORM 时回退宿主平台，菜单/标题栏随之适配",
           "status": "PASS",
-          "ms": 899,
+          "ms": 3527,
           "error": null
         },
         {
           "id": "G2-10",
           "name": "非 macOS 宿主：关闭最后一个窗口即退出",
           "status": "PASS",
-          "ms": 850,
+          "ms": 3432,
           "error": null
         },
         {
           "id": "G2-11",
           "name": "窗口尺寸跨重启恢复（设置 980×660 级别后重启仍保持）",
           "status": "PASS",
-          "ms": 3044,
+          "ms": 4374,
           "error": null
         },
         {
           "id": "G2-12",
           "name": "窗口位置越界（离屏 30000,30000）重启后被夹回可见工作区",
           "status": "PASS",
-          "ms": 2291,
+          "ms": 2698,
           "error": null
         },
         {
           "id": "G2-13",
           "name": "外观偏好跨重启保留（菜单切深色 → 重启仍为深色且 radio 选中）",
           "status": "PASS",
-          "ms": 1300,
+          "ms": 1799,
           "error": null
         }
       ]
@@ -196,56 +197,56 @@
           "id": "G3-01",
           "name": "v1 存量 18 条全部迁移可见；不混入 12 条演示数据；倒序正确",
           "status": "PASS",
-          "ms": 7,
+          "ms": 13,
           "error": null
         },
         {
           "id": "G3-02",
           "name": "迁移字段与东八区时间回显正确（R-7-003：隐患 3 级 / 已提交 / 14:00）",
           "status": "PASS",
-          "ms": 76,
+          "ms": 96,
           "error": null
         },
         {
           "id": "G3-03",
           "name": "迁移后统计：18 条 / 隐患 5 / 草稿 5 / 已提交 9；归档记录可见",
           "status": "PASS",
-          "ms": 7,
+          "ms": 25,
           "error": null
         },
         {
           "id": "G3-04",
           "name": "v1 存量文件保持只读（内容字节不变）",
           "status": "PASS",
-          "ms": 0,
+          "ms": 1,
           "error": null
         },
         {
           "id": "G3-05",
           "name": "迁移后 UTC 归一化：导出包中 inspectedAt/updatedAt 为 UTC ISO，revision=1",
           "status": "PASS",
-          "ms": 24,
+          "ms": 50,
           "error": null
         },
         {
           "id": "G3-06",
           "name": "迁移后新建并入 v2 存储：重启不重复导入 v1、不覆盖新数据",
           "status": "PASS",
-          "ms": 1036,
+          "ms": 2012,
           "error": null
         },
         {
           "id": "G3-07",
           "name": "v2 存储已存在后忽略 v1 变化（向 v1 追加的记录不会再次导入）",
           "status": "PASS",
-          "ms": 1169,
+          "ms": 2111,
           "error": null
         },
         {
           "id": "G3-08",
           "name": "空 v1 存量库迁移为空（不写入演示数据）",
           "status": "PASS",
-          "ms": 1155,
+          "ms": 2368,
           "error": null
         }
       ]
@@ -260,77 +261,77 @@
           "id": "G4-01",
           "name": "导出契约：schema=2/app=eaves/UTC ISO/deviceId/11 字段/按 id 排序/12 条",
           "status": "PASS",
-          "ms": 26,
+          "ms": 36,
           "error": null
         },
         {
           "id": "G4-02",
           "name": "新记录编号按设备号分配（R-<deviceId>-0001）且导出即时可见",
           "status": "PASS",
-          "ms": 139,
+          "ms": 201,
           "error": null
         },
         {
           "id": "G4-03",
           "name": "首次导入报告：新增 2 / 更新 1 / 未变 1 / 删除 2 / 冲突 2（tie、stale 各 1）",
           "status": "PASS",
-          "ms": 122,
+          "ms": 198,
           "error": null
         },
         {
           "id": "G4-04",
           "name": "合并语义落到界面：新增可见、更新生效、tie/stale 保留本地、墓碑隐藏、导出含墓碑",
           "status": "PASS",
-          "ms": 67,
+          "ms": 189,
           "error": null
         },
         {
           "id": "G4-05",
           "name": "重复导入同一包幂等：added/updated/deleted 归零，冲突重复、数据逐字节不变",
           "status": "PASS",
-          "ms": 114,
+          "ms": 369,
           "error": null
         },
         {
           "id": "G4-06",
           "name": "墓碑优先且不可被旧活记录复活：删除 002 → 旧副本导入只记 stale 冲突",
           "status": "PASS",
-          "ms": 233,
+          "ms": 292,
           "error": null
         },
         {
           "id": "G4-07",
           "name": "更新的活记录可合法复活：新版本覆盖墓碑并回到列表",
           "status": "PASS",
-          "ms": 148,
+          "ms": 157,
           "error": null
         },
         {
           "id": "G4-08",
           "name": "坏包（非 JSON / schema 版本错 / records 非数组）→ 对应错误码且不改数据",
           "status": "PASS",
-          "ms": 531,
+          "ms": 579,
           "error": null
         },
         {
           "id": "G4-09",
           "name": "坏记录/重复编号 → E_BUNDLE_RECORD / E_BUNDLE_DUP 且不改数据",
           "status": "PASS",
-          "ms": 668,
+          "ms": 1665,
           "error": null
         },
         {
           "id": "G4-10",
           "name": "坏包全有或全无：合法记录 + 非法记录同包 → 整包拒绝，合法记录也不落库",
           "status": "PASS",
-          "ms": 296,
+          "ms": 331,
           "error": null
         },
         {
           "id": "G4-11",
           "name": "空包（records: []）合法且零副作用；报告计数归零",
           "status": "PASS",
-          "ms": 291,
+          "ms": 359,
           "error": null
         }
       ]
@@ -345,70 +346,70 @@
           "id": "G5-01",
           "name": "最小窗口 ≤360×560；宽屏档（≥1180）列表与详情并排、无返回按钮",
           "status": "PASS",
-          "ms": 550,
+          "ms": 590,
           "error": null
         },
         {
           "id": "G5-02",
           "name": "中档（821–1179）：详情固定抽屉覆盖，列表仍可见，返回按钮可关闭",
           "status": "PASS",
-          "ms": 541,
+          "ms": 560,
           "error": null
         },
         {
           "id": "G5-03",
           "name": "紧凑档（≤820）：单栏；选中记录后列表隐藏、详情全宽、返回恢复列表",
           "status": "PASS",
-          "ms": 550,
+          "ms": 571,
           "error": null
         },
         {
           "id": "G5-04",
           "name": "360 级窄窗：无横向溢出；主要控件触控高度 ≥44px 且不出界",
           "status": "PASS",
-          "ms": 542,
+          "ms": 562,
           "error": null
         },
         {
           "id": "G5-05",
           "name": "对话框：自动聚焦、Tab/Shift+Tab 焦点陷阱、Esc 关闭并回焦触发按钮",
           "status": "PASS",
-          "ms": 581,
+          "ms": 600,
           "error": null
         },
         {
           "id": "G5-06",
           "name": "表单校验无障碍：错误 role=alert、弹层不关闭、不落库、取消可关闭",
           "status": "PASS",
-          "ms": 85,
+          "ms": 99,
           "error": null
         },
         {
           "id": "G5-07",
           "name": "导入错误 role=alert + Esc 回焦；导出 toast 为 role=status/aria-live=polite",
           "status": "PASS",
-          "ms": 121,
+          "ms": 133,
           "error": null
         },
         {
           "id": "G5-08",
           "name": "减少动效（prefers-reduced-motion）：过渡时长降至近零",
           "status": "PASS",
-          "ms": 165,
+          "ms": 171,
           "error": null
         },
         {
           "id": "G5-09",
           "name": "交互性能：点选记录→详情 ≤800ms；筛选更新 ≤600ms",
           "status": "PASS",
-          "ms": 92,
+          "ms": 122,
           "error": null
         },
         {
           "id": "G5-10",
           "name": "无障碍名称：搜索/主题按钮/记录行/对话框/表单项均有可读名称",
           "status": "PASS",
-          "ms": 1,
+          "ms": 2,
           "error": null
         }
       ]
@@ -421,37 +422,37 @@
       "checks": [
         {
           "id": "G6-01",
-          "name": "渲染进程无 Node 能力：require/process/module 均不可用；仅暴露窄预加载桥",
+          "name": "渲染进程隔离：无 Node 全局；不暴露 ipcRenderer/electron/webFrame；无通用 IPC 透传桥",
           "status": "PASS",
-          "ms": 2,
+          "ms": 36,
           "error": null
         },
         {
           "id": "G6-02",
           "name": "webPreferences：contextIsolation=true / nodeIntegration=false / sandbox=true / webSecurity 未被关闭",
           "status": "PASS",
-          "ms": 4,
+          "ms": 5,
           "error": null
         },
         {
           "id": "G6-03",
           "name": "CSP：default-src/script-src 为 self，无 unsafe-eval/unsafe-inline，无内联脚本",
           "status": "PASS",
-          "ms": 1,
+          "ms": 3,
           "error": null
         },
         {
           "id": "G6-04",
           "name": "外部导航被阻断：location.href 指向 https 不离开应用页面",
           "status": "PASS",
-          "ms": 1034,
+          "ms": 1039,
           "error": null
         },
         {
           "id": "G6-05",
           "name": "window.open / 新窗口被拒绝：不产生额外窗口，仍停留应用页面",
           "status": "PASS",
-          "ms": 816,
+          "ms": 817,
           "error": null
         },
         {
@@ -473,28 +474,28 @@
           "id": "G7-01",
           "name": "冷启动深链：以 eaves://record/R-2026-007 启动即定位到该记录",
           "status": "PASS",
-          "ms": 7,
+          "ms": 8,
           "error": null
         },
         {
           "id": "G7-02",
           "name": "单实例 + 第二实例深链：第二进程退出、首实例定位记录、窗口数仍为 1",
           "status": "PASS",
-          "ms": 616,
+          "ms": 893,
           "error": null
         },
         {
           "id": "G7-03",
           "name": "无深链的第二实例：静默退出，首实例窗口/详情不变",
           "status": "PASS",
-          "ms": 1025,
+          "ms": 1370,
           "error": null
         },
         {
           "id": "G7-04",
           "name": "未知记录深链：不打开/不切换详情，toast 提示未找到",
           "status": "PASS",
-          "ms": 851,
+          "ms": 1161,
           "error": null
         }
       ]

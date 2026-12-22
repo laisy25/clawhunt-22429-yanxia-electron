@@ -205,8 +205,13 @@ export async function waitResultCount(page, count, timeout = 8000) {
   await waitText(page, 'result-count', String(count), timeout);
 }
 
+// 选中列表行：用 DOM click 触发真实行处理器（隐藏窗口下 toast/滚动可能盖住鼠标坐标，避免误点；行是否为按钮由 G5-10/结构检查覆盖）
 export async function clickRow(page, id) {
-  await click(page, tid(`record-row-${id}`));
+  await waitFn(page, (rid) => Boolean(document.querySelector(`[data-testid="record-row-${rid}"]`)), id, { timeout: 8000 });
+  await page.evaluate((rid) => {
+    const el = document.querySelector(`[data-testid="record-row-${rid}"]`);
+    if (el) el.click();
+  }, id);
   await waitText(page, 'detail-id', id);
 }
 

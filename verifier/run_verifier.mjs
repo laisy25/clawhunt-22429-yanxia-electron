@@ -122,7 +122,10 @@ cleanTmp();
 
 const passed = results.filter((r) => r.ok).length;
 const total = results.length;
-const resolved = passed === total && total > 0;
+const totalAll = ALL.reduce((sum, g) => sum + g.checks.length, 0);
+// 只有全量 7 组 62 项全部通过才 RESOLVED: true；--group 子集运行只用于调试，永不置 resolved。
+const partialRun = total < totalAll;
+const resolved = !partialRun && total === totalAll && passed === totalAll;
 const durationMs = Date.now() - t0;
 
 log('── 汇总 ──');
@@ -131,8 +134,14 @@ for (const group of groups) {
   if (!rows.length) continue;
   log(`  ${group.id}  ${rows.filter((r) => r.ok).length}/${rows.length}  ${group.title}`);
 }
-log(`  SCORE: ${passed}/${total}`);
-log(`  RESOLVED: ${resolved}`);
+if (partialRun) {
+  log(`  GROUP: ${passed}/${total}（--group 子集运行，仅调试；整题判定需全量 ${totalAll} 项）`);
+  log(`  SCORE: ${passed}/${total}`);
+  log(`  RESOLVED: false（子集运行不代表整题通过）`);
+} else {
+  log(`  SCORE: ${passed}/${total}`);
+  log(`  RESOLVED: ${resolved}`);
+}
 log(`  耗时: ${(durationMs / 1000).toFixed(1)}s`);
 
 const report = {
@@ -141,6 +150,7 @@ const report = {
   target,
   startedAt: startedAt.toISOString(),
   durationMs,
+  partial: partialRun,
   total,
   passed,
   failed: total - passed,
@@ -162,4 +172,4 @@ if (jsonOut) {
   fs.writeFileSync(file, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
   log(`  JSON: ${file}`);
 }
-process.exit(resolved ? 0 : 1);
+process.exit(resolved || (partialRun && passed === total) ? 0 : 1);

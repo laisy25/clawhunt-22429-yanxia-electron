@@ -1,7 +1,7 @@
 // G2 · 平台适配：菜单/角色/快捷键、关闭与退出语义、标题栏、外观、窗口位置恢复、深链（open-url）。
 import {
   freshDir, rmDir, launch, close, waitExit, quitAndWait, waitFn, waitText, text, clickMenu, menuDump,
-  topLabels, findMenu, findMenuById, getMenuItem, sleep, click, waitVisible, waitHidden,
+  topLabels, findMenu, findMenuById, getMenuItem, sleep, click, waitVisible, waitHidden, readExport,
 } from '../lib/harness.mjs';
 import { themeViaMenu, clickRow } from '../lib/flow.mjs';
 
@@ -183,7 +183,7 @@ export default {
     },
     {
       id: 'G2-05',
-      name: 'macOS 外观菜单：深色/浅色/跟随系统联动 nativeTheme 与 radio 选中态',
+      name: 'macOS 外观菜单：深色/浅色/跟随系统联动 nativeTheme 与 radio 选中态；theme-toggle 循环',
       async fn() {
         await themeViaMenu(dApp, dPage, 'dark');
         let info = await dApp.evaluate(({ nativeTheme }) => ({ source: nativeTheme.themeSource, dark: nativeTheme.shouldUseDarkColors }));
@@ -204,6 +204,50 @@ export default {
         if (!item || item.checked !== true) throw new Error('跟随系统选中态未更新');
         const current = await dPage.evaluate(() => document.documentElement.dataset.theme);
         if (current !== expectedSystem) throw new Error(`system 解析结果 ${current}，期望 ${expectedSystem}`);
+
+        // theme-toggle 按钮循环：light → dark → system → light（TASK §2.1）。
+        // 用主进程 themeSource / radio 选中态确认每次切换已生效，并在下一次点击前留出渲染层事件落定时间。
+        const waitMain = async (predicate, label) => {
+          const deadline = Date.now() + 4000;
+          while (Date.now() < deadline) {
+            if (await predicate()) return;
+            await sleep(40);
+          }
+          throw new Error(`等待主进程状态超时：${label}`);
+        };
+        const toggle = async () => {
+          await click(dPage, '[data-testid="theme-toggle"]');
+        };
+
+        // 1) 先从菜单切到浅色（此前的 dark 是刚验证过的状态，light 会带来可见的 dataset 变化）
+        await themeViaMenu(dApp, dPage, 'dark');
+        await themeViaMenu(dApp, dPage, 'light');
+        await sleep(140);
+
+        // light → dark
+        await toggle();
+        await waitMain(async () => (await dApp.evaluate(({ nativeTheme }) => nativeTheme.themeSource)) === 'dark', 'toggle→dark');
+        await waitFn(dPage, () => document.documentElement.dataset.theme === 'dark', null, { timeout: 6000 });
+        let radio = await getMenuItem(dApp, 'view-theme-dark');
+        if (!radio || radio.checked !== true) throw new Error('theme-toggle（light→dark）后 view-theme-dark 未选中');
+        await sleep(140);
+
+        // dark → system
+        await toggle();
+        await waitMain(async () => (await dApp.evaluate(({ nativeTheme }) => nativeTheme.themeSource)) === 'system', 'toggle→system');
+        radio = await getMenuItem(dApp, 'view-theme-system');
+        if (!radio || radio.checked !== true) throw new Error('theme-toggle（dark→system）后 view-theme-system 未选中');
+        const resolved = await dApp.evaluate(({ nativeTheme }) => (nativeTheme.shouldUseDarkColors ? 'dark' : 'light'));
+        await waitFn(dPage, (exp) => document.documentElement.dataset.theme === exp, resolved, { timeout: 6000 });
+        await sleep(160);
+
+        // system → light
+        await toggle();
+        await waitMain(async () => (await dApp.evaluate(({ nativeTheme }) => nativeTheme.themeSource)) === 'light', 'toggle→light');
+        radio = await getMenuItem(dApp, 'view-theme-light');
+        if (!radio || radio.checked !== true) throw new Error('theme-toggle（system→light）后 view-theme-light 未选中');
+        await waitFn(dPage, () => document.documentElement.dataset.theme === 'light', null, { timeout: 6000 });
+        await sleep(120);
       },
     },
     {
@@ -224,6 +268,8 @@ export default {
         const newPage = await winPromise;
         await newPage.waitForSelector('[data-testid="app-shell"]', { timeout: 15000 });
         await waitFn(newPage, () => document.querySelectorAll('[data-testid^="record-row-"]').length === 12, null, { timeout: 10000 });
+        const hiddenOk = await dApp.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().every((win) => win.isVisible() === false));
+        if (!hiddenOk) throw new Error('隐藏模式（EAVES_TEST_HIDDEN=1）下 activate 重建的窗口不应可见');
         dPage = newPage;
       },
     },
@@ -240,6 +286,47 @@ export default {
           assertMenuCommon(dump, 'linux');
           const pad = await launched.page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('[data-testid="titlebar"]')).paddingLeft));
           if (!(pad <= 28)) throw new Error(`Linux 标题栏左侧内边距 ${pad}px 应 ≤28px`);
+
+          // 菜单动作落到 UI（TASK §2.1）：新建 / 导入 / 导出 / 搜索 / 关于
+          const page = launched.page;
+          await clickMenu(launched.app, 'file-new');
+          await waitVisible(page, '[data-testid="record-dialog"]');
+          await page.keyboard.press('Escape');
+          await waitHidden(page, '[data-testid="record-dialog"]');
+
+          await clickMenu(launched.app, 'file-import');
+          await waitVisible(page, '[data-testid="import-panel"]');
+          await page.keyboard.press('Escape');
+          await waitHidden(page, '[data-testid="import-panel"]');
+
+          await clickMenu(launched.app, 'view-search');
+          await waitFn(page, () => document.activeElement && document.activeElement.getAttribute('data-testid') === 'search-input', null, { timeout: 5000 });
+
+          await clickMenu(launched.app, 'help-about');
+          await waitVisible(page, '[data-testid="about-dialog"]');
+          await page.keyboard.press('Escape');
+          await waitHidden(page, '[data-testid="about-dialog"]');
+
+          await clickMenu(launched.app, 'file-export');
+          await waitFn(page, () => {
+            const el = document.querySelector('[data-testid="toast"]');
+            return Boolean(el) && !el.hidden && el.textContent.includes('已导出');
+          }, null, { timeout: 6000 });
+          const exported = readExport(ud);
+          if (exported.records.length !== 12) throw new Error(`菜单导出记录数 ${exported.records.length}，期望 12`);
+
+          // 非 macOS 快捷键文案：Ctrl 系（TASK §2.1）
+          await clickMenu(launched.app, 'help-shortcuts');
+          await waitVisible(page, '[data-testid="shortcuts-dialog"]');
+          const labels = {};
+          for (const key of ['new', 'search', 'import', 'export', 'help', 'esc']) {
+            labels[key] = ((await page.locator(`[data-testid="shortcut-${key}"]`).textContent()) || '').trim();
+          }
+          if (labels.new !== 'Ctrl+N' || labels.search !== 'Ctrl+F' || labels.import !== 'Ctrl+I' || labels.export !== 'Ctrl+E' || labels.help !== 'Ctrl+/' || labels.esc !== 'Esc') {
+            throw new Error(`Linux 快捷键标签不符：${JSON.stringify(labels)}`);
+          }
+          await page.keyboard.press('Escape');
+          await waitHidden(page, '[data-testid="shortcuts-dialog"]');
         } finally {
           await close(launched.app);
           rmDir(ud);

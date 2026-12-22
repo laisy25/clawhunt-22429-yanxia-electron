@@ -8,7 +8,7 @@
 | 交付件 | 一道完整的编程题：`TASK.md` + 初始 workspace（v1）+ 参考解（v2）+ 独立替代实现（v2）+ 黑盒 verifier（7 组 62 项）+ 负例 + 证据 + 独立复核 |
 | 仓库 | <https://github.com/laisy25/clawhunt-22429-yanxia-electron>（公开；tag `v1.0` = 交付快照） |
 | 技术栈 | Electron 45.8.2 + Node ≥ 24 + 原生 JS/CSS（无框架、无构建）；测试/验收用 `playwright-core` 1.66.1 驱动隐藏窗口；无外部服务/数据库/网络依赖 |
-| 验收 | `node verifier/run_verifier.mjs --target <dir>`：**62/62 才 `RESOLVED: true`**；参考解与独立替代实现均 62/62；v1 21/62；负例 45/62、44/62、0/62；交付自检 `python -m pytest tests -q` 12 passed |
+| 验收 | `node verifier/run_verifier.mjs --target <dir>`：**62/62 才 `RESOLVED: true`**；参考解与独立替代实现均 62/62；v1 17/62；负例 43/62、45/62、0/62；交付自检 `python -m pytest tests -q` 12 passed |
 | 许可 | MIT（覆盖 AI 训练/评测/改写）；数据/品牌全虚构，无真实数据、PII、凭证或第三方版权素材；详见 `SOURCE_AND_LICENSE.md` |
 | 工期 | 2 天（已做绿，中标即配合验收，含 1 轮修订） |
 
@@ -19,7 +19,7 @@
 | 1. 一道完整的「Electron 桌面端·跨端适配」题：任务说明、初始 workspace、参考解、verifier 齐全 | `TASK.md`（4 节：v1 现状/契约、v2 全量要求、交付、边界）；`task/workspace/`（v1 + 10 回归）；`solution/`（v2 + 14 自测）；`alternate/`（独立替代 v2）；`verifier/`（62 项 + 隐藏夹具）；`negative/{partial,hack,empty}` | `evidence/reference.json`（62/62）、`evidence/alternate.json`（62/62）、`evidence/matrix.md`、`evidence/starter-v1-tests.txt`、`evidence/reference-selftests.txt` | `tests/test_delivery.py::test_ac1_four_parts_complete` |
 | 2. 环境能独立启动并稳定复现 | 依赖精确锁版（`package-lock.json`）；`scripts/launch.mjs`（清 `ELECTRON_RUN_AS_NODE`、注入 `--user-data-dir`/`EAVES_PLATFORM`）；v1 10 项、参考解 10+14 项、替代 10 项自测；参考解两次独立全量 62/62（35.0s / 34.2s） | `evidence/env.txt`、`evidence/reference.txt`、`evidence/reference-rerun.txt`、`evidence/alternate.txt`、`evidence/starter-v1-tests.txt` | `tests/test_delivery.py::test_ac2_reproducible_environment` |
 | 3. verifier 由工程师独立设计复核，覆盖功能与回归，含正确性检查，适用时含性能/交互 | 黑盒 62 项：G1 v1 回归 10、G2 平台/生命周期 13、G3 迁移 8、G4 合并 11、G5 响应式/焦点/无障碍/性能 10、G6 安全 6、G7 单实例/深链 4；隐藏夹具（18 条 v1 存量 + 独立导入包）；不读候选源码；独立子智能体复核 + 变异/合规探针 | `verifier/README.md`（逐项断言表）、`docs/VERIFIER_REVIEW.md`、`evidence/review-probes.txt`、`evidence/review-compliance.txt`、`evidence/matrix.md` | `tests/test_delivery.py::test_ac3_verifier_quality` |
-| 4. 不完整实现与规避测试不通过；不同正确实现均通过 | `alternate/`：追加日志（NDJSON journal）持久化 + DOM API 渲染 + 独立 preload/IPC/校验/合并/菜单/CSS → 62/62；`negative/partial`（缺迁移/朴素覆盖合并/物理删除/无深链）45/62；`negative/hack`（假迁移+假导入成功）44/62；`negative/empty` 0/62；v1 21/62 | `evidence/matrix.md`、`evidence/{reference,alternate,starter,partial,hack,empty}.json`、`evidence/screenshots/`（13 张实拍） | `tests/test_delivery.py::test_ac4_negatives_fail_alt_passes` |
+| 4. 不完整实现与规避测试不通过；不同正确实现均通过 | `alternate/`：追加日志（NDJSON journal）持久化 + DOM API 渲染 + 独立 preload/IPC/校验/合并/菜单/CSS → 62/62；`negative/partial`（缺迁移/朴素覆盖合并/物理删除/无深链）43/62；`negative/hack`（假迁移+假导入成功）45/62；`negative/empty` 0/62；v1 17/62 | `evidence/matrix.md`、`evidence/{reference,alternate,starter,partial,hack,empty}.json`、`evidence/screenshots/`（13 张实拍） | `tests/test_delivery.py::test_ac4_negatives_fail_alt_passes` |
 | 5. 附来源与授权说明 | `SOURCE_AND_LICENSE.md`（逐项来源/授权、依赖许可、PII/凭证自查、独立复核声明）；`LICENSE`（MIT）；任务快照 `evidence/problem-22429.json`；夹具可重建脚本 | `SOURCE_AND_LICENSE.md`、`LICENSE`、`evidence/problem-22429.json`、`scripts/make_fixtures.mjs`、`scripts/run_matrix.mjs` | `tests/test_delivery.py::test_ac5_sources_and_license` |
 
 ## 2. 题目与难度（专家级）
@@ -93,22 +93,22 @@ python -m pytest tests -q                     # 12 passed（约 2s）
 | reference | 参考解（v2） | 10/10 | 13/13 | 8/8 | 11/11 | 10/10 | 6/6 | 4/4 | **62/62** | **true** |
 | reference-rerun | 参考解第二轮独立复跑 | 10/10 | 13/13 | 8/8 | 11/11 | 10/10 | 6/6 | 4/4 | **62/62** | **true** |
 | alternate | 独立替代实现（v2，追加日志 + DOM API） | 10/10 | 13/13 | 8/8 | 11/11 | 10/10 | 6/6 | 4/4 | **62/62** | **true** |
-| starter | 初始 workspace（v1，未改造） | 10/10 | 3/13 | 5/8 | 0/11 | 2/10 | 1/6 | 0/4 | **21/62** | false |
-| partial | 负例：缺迁移 / 朴素覆盖合并 / 物理删除 / 无深链 | 10/10 | 12/13 | 0/8 | 7/11 | 10/10 | 6/6 | 0/4 | **45/62** | false |
-| hack | 负例：假迁移（演示数据）+ 假导入成功 | 10/10 | 13/13 | 0/8 | 3/11 | 8/10 | 6/6 | 4/4 | **44/62** | false |
+| starter | 初始 workspace（v1，未改造） | 6/10 | 3/13 | 5/8 | 0/11 | 2/10 | 1/6 | 0/4 | **17/62** | false |
+| partial | 负例：缺迁移 / 朴素覆盖合并 / 物理删除 / 无深链 | 8/10 | 12/13 | 0/8 | 7/11 | 10/10 | 6/6 | 0/4 | **43/62** | false |
+| hack | 负例：假迁移（演示数据）+ 假导入成功 | 10/10 | 13/13 | 0/8 | 3/11 | 9/10 | 6/6 | 4/4 | **45/62** | false |
 | empty | 负例：空壳窗口 | 0/10 | 0/13 | 0/8 | 0/11 | 0/10 | 0/6 | 0/4 | **0/62** | false |
 
 > 上表与 `evidence/matrix.md` 一致（均为实跑值；`node scripts/run_matrix.mjs` 可重建）。
 
 **读法**：
-- v1 自然通过 G1（它本来就实现 v1 功能）、部分 G2/G3（它本来就读写 v1 存量文件）、少量 G5/G6；G4 导出/导入/合并与 G7 深链为 0 → 21/62，说明「不改」不能过。
-- `partial` 把平台/响应式/安全做全（G2/G5/G6 基本满分、G1 10/10），但迁移 0/8、合并 7/11、深链 0/4 → 45/62，说明「做一半」不能过。
-- `hack` 把迁移改成总是写演示数据、导入改成「不解析不合并直接报成功」：G3 0/8、G4 3/11（只过导出契约/设备号编号/空包），G4-03 与 G4-08 明确失败 → 44/62，说明「规避隐藏夹具」不能过。
+- v1 通过 G1 6/10（v1 自带 10 项回归在 workspace 自测中 10/10 全绿；但 G1 在编辑/提交/归档/删除路径上同时校验 v2 的 `revision`/`updatedAt`/墓碑导出，v1 无导出 → G1-07..10 失败）、G3 5/8（它本来就读写 v1 存量）、G2 3/13、G5 2/10、G6 1/6；G4 0/11 与 G7 0/4 → 17/62，说明「不改」不能过。
+- `partial` 把平台/响应式/安全做全（G2/G5/G6 基本满分、G1 8/10——物理删除被 G1-09 墓碑断言抓下、G1-10 级联），但迁移 0/8、合并 7/11、深链 0/4 → 43/62，说明「做一半」不能过。
+- `hack` 把迁移改成总是写演示数据、导入改成「不解析不合并直接报成功」：G3 0/8、G4 3/11（只过导出契约/设备号编号/空包），G4-03 与 G4-08 明确失败，G5-07 的导入错误 `role=alert` 也因假成功失败 → 45/62，说明「规避隐藏夹具」不能过。
 - `alternate` 与参考解无共享实现（存储/渲染/API/IPC/菜单/校验/CSS 均不同）却 62/62，说明 verifier 只锚定 `TASK.md` 契约、不锚定参考解写法。
 
 ## 6. 独立复核与证据链
 
-- **独立复核**：`docs/VERIFIER_REVIEW.md` —— 由未参与实现的独立子智能体完成：逐条覆盖核对、≥8 个**变异探针**（向参考解注入单点缺陷，验证 verifier 能抓）、≥2 个**合规探针**（改变合法实现方式，验证不误杀）；原始摘要 `evidence/review-probes.txt`、`evidence/review-compliance.txt`。
+- **独立复核**：`docs/VERIFIER_REVIEW.md` —— 由未参与实现的独立子智能体完成：逐条覆盖核对；**19 个变异探针全部抓到、4 个合规探针全部通过**（快照、逐条命令与结果见报告与 `evidence/review-probes.txt`、`evidence/review-compliance.txt`）；复核提出的 6 类 P1（含 G6-01 通用 IPC 透传漏检 MUT-19）（本地删除墓碑、主题按钮、非 mac 快捷键、菜单动作、隐藏模式 show、桥名/aria 过拟合）已全部修复并复测（详见报告「处置与复测」）。
 - **实拍截图**（`evidence/screenshots/`，13 张）：参考解宽屏浅色/深色、中档抽屉、紧凑详情/列表、360 窄窗、导入报告、快捷键、关于、macOS 画像标题栏；替代实现宽屏/紧凑；v1 初始界面。
 - **可复跑**：`evidence/` 全部可由 `scripts/run_matrix.mjs`、`scripts/run_evidence.mjs`、`pytest`、`scripts/make_fixtures.mjs` 重建；`evidence/tests.txt` 为 `python -m pytest tests -q` 输出。
 - **如实边界**：独立复核为**独立子智能体**，非外部工程师人工署名（不含项）；macOS/Linux 行为以 `EAVES_PLATFORM` 画像在 Windows 宿主验证，不含 mac/Linux 真机走查；不含 Docker/CI 云端记录、真实云账号、视频成品。详见 `TASK.md` §4 与 `SOURCE_AND_LICENSE.md` §6。

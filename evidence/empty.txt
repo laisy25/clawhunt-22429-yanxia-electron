@@ -1,8 +1,8 @@
-# target=negative/empty  at=2026-12-22T09:37:51.224Z  exit=1  elapsed=78.9s
+# target=negative/empty  at=2026-12-22T10:40:38.098Z  exit=1  elapsed=83.6s
 
 檐下 v2 黑盒验收（Electron 桌面端 · 跨端适配）
 目标：C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22429\negative\empty
-时间：2026-12-22T09:36:32.671Z
+时间：2026-12-22T10:39:14.906Z
 环境：node v24.14.0 / win32 x64 / electron electron.exe
 
 ── G1 · v1 既有功能回归（保留模块关系与已有功能） ──
@@ -38,7 +38,7 @@
         setup 失败：page.waitForFunction: Timeout 10000ms exceeded.
   FAIL  G2-04  macOS 标题栏：data-platform=darwin，左侧安全区 ≥70px  (0ms)
         setup 失败：page.waitForFunction: Timeout 10000ms exceeded.
-  FAIL  G2-05  macOS 外观菜单：深色/浅色/跟随系统联动 nativeTheme 与 radio 选中态  (0ms)
+  FAIL  G2-05  macOS 外观菜单：深色/浅色/跟随系统联动 nativeTheme 与 radio 选中态；theme-toggle 循环  (0ms)
         setup 失败：page.waitForFunction: Timeout 10000ms exceeded.
   FAIL  G2-06  macOS 关闭窗口不退出；activate 后重建窗口并保留数据  (0ms)
         setup 失败：page.waitForFunction: Timeout 10000ms exceeded.
@@ -126,7 +126,7 @@
 
 ── G6 · 安全基线（隔离 / CSP / 导航与弹窗阻断 / 无远端内容） ──
   [setup 失败] page.waitForFunction: Timeout 10000ms exceeded.
-  FAIL  G6-01  渲染进程无 Node 能力：require/process/module 均不可用；仅暴露窄预加载桥  (0ms)
+  FAIL  G6-01  渲染进程隔离：无 Node 全局；不暴露 ipcRenderer/electron/webFrame；无通用 IPC 透传桥  (0ms)
         setup 失败：page.waitForFunction: Timeout 10000ms exceeded.
   FAIL  G6-02  webPreferences：contextIsolation=true / nodeIntegration=false / sandbox=true / webSecurity 未被关闭  (0ms)
         setup 失败：page.waitForFunction: Timeout 10000ms exceeded.
@@ -160,5 +160,5 @@
   G7  0/4  单实例与深链（冷启动 / second-instance / 未知 id 提示）
   SCORE: 0/62
   RESOLVED: false
-  耗时: 78.5s
+  耗时: 83.2s
   JSON: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-22429\evidence\empty.json

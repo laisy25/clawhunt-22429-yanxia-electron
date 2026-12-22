@@ -38,7 +38,7 @@ npm run test:v1                  # v1 既有 10 项回归（Playwright 驱动隐
 | CP-06 | S-02 文庙大成殿 | 墙体 | CP-13 | S-05 青石巷 12 号民居 | 屋面 |
 | CP-07 | S-03 盐运司旧址 | 墙体 | CP-14 | S-06 石拱桥 | 桥面与石构 |
 
-**演示数据 12 条**（`data/seed.json`，ID `R-2026-001`…`R-2026-012`）：首次启动（无任何数据文件）时写入；`R-2026-001/002/003/008/010/011/012` 已提交，`R-2026-004/007` 已归档，`R-2026-005/006/009` 草稿；隐患 4 条（003/006/008/012）。统计：全部 12 / 隐患 4 / 草稿 3 / 已提交 7。
+**演示数据 12 条**（`data/seed.json`，ID `R-2026-001`…`R-2026-012`）：首次启动（无任何数据文件）时写入；`R-2026-001/002/003/008/010/011/012` 已提交，`R-2026-004/007` 已归档，`R-2026-005/006/009` 草稿；隐患 4 条（003/006/008/012）。统计：全部 12 / 隐患 4 / 草稿 3 / 已提交 7。演示记录写入 v2 时固定 `revision=1`、`deleted=false`，`inspectedAt`/`updatedAt` 为 v1 本地时间换算后的 UTC 值（不随启动时间变化）；v1→v2 迁移结果与之一致。
 
 ### 1.3 v1 数据文件（schema 1，`<userData>/eaves-store.json`）
 
@@ -80,7 +80,7 @@ v1 采用「顶栏 + 筛选栏 + 列表 + 详情」两栏布局（`minWidth:1120
 | 根 | `app-shell` | 根容器；`<html>` 上挂 `data-platform` / `data-theme` / `data-layout` |
 | 顶栏 | `titlebar`、`search-input`、`new-btn`、`import-btn`、`export-btn`、`theme-toggle`、`shortcuts-btn` | `import-btn` / `export-btn` / `theme-toggle` / `shortcuts-btn` 为 v2 新增 |
 | 筛选 | `filter-bar`、`site-select`、`condition-select`、`status-select`、`result-count`、`stats`、`stat-total`、`stat-defect`、`stat-draft`、`stat-submitted` | `stat-*` 仅数字文本；`site-select` 值 `all` 或 `S-0x` |
-| 列表 | `list-view`、`record-list`、`list-empty`、`record-row-<id>` | 行内文本需可读（建筑、巡检点、巡检人、时间、备注摘要、状况、状态） |
+| 列表 | `list-view`、`record-list`、`list-empty`、`record-row-<id>` | 行按钮标题含建筑、巡检点、巡检人、时间、备注摘要、状况、状态（可读文本）；行按钮带 `data-record-id="<id>"`（v1 既有，v2 保留） |
 | 详情 | `detail-panel`、`back-btn`（v2）、`detail-id`、`detail-checkpoint`（`建筑名 · 部位`）、`detail-site`、`detail-inspector`、`detail-time`（东八区 `YYYY-MM-DD HH:mm`）、`detail-condition`（完好/关注/隐患）、`detail-severity`（数字）、`detail-note`（空备注显示 `—`）、`detail-status`（草稿/已提交/已归档）、`edit-btn`、`submit-btn`、`archive-btn`、`delete-btn` | 选中记录后 `detail-panel` 可见；未选中时不可见（`hidden`） |
 | 记录弹层 | `record-dialog`（`role="dialog" aria-modal="true"`，`aria-labelledby` 指向标题）、`input-inspector`、`input-checkpoint`、`input-time`、`input-condition`、`input-severity`、`input-note`、`form-error`（`role="alert"`）、`dialog-save`、`dialog-cancel` | 弹层是普通元素 + `hidden` 切换；`input-time` 为文本 `YYYY-MM-DD HH:mm`（东八区） |
 | 导入 | `import-panel`（dialog）、`import-pick`、`import-input`（`<input type="file" accept=".eaves,.json,application/json">`，可隐藏）、`import-filename`、`import-error`（`role="alert"`）、`import-report`、`import-received`、`import-added`、`import-updated`、`import-unchanged`、`import-deleted`、`import-conflicts`、`conflict-list`、`conflict-none`、`import-close` | 冲突项：`data-testid="conflict-item-<id>"` 且 `data-reason="tie|stale"` |
@@ -226,7 +226,7 @@ v1 采用「顶栏 + 筛选栏 + 列表 + 详情」两栏布局（`minWidth:1120
 - **紧凑**：单栏；未选中时仅列表；选中后 `list-view` 隐藏、详情全宽全高（`position: fixed; inset: 0` 量级）并显示 `back-btn`；点击返回后恢复列表。
 - **窄窗 360 级**（窗口宽约 376、内容宽约 360）：无横向溢出（`documentElement.scrollWidth ≤ innerWidth + 1`）；顶栏主要控件（`new-btn`、`import-btn`、`export-btn`、`theme-toggle`、`shortcuts-btn`）、`back-btn`、记录行高度均 ≥ 44px，且控件不超出视口。
 - **对话框与焦点**：`record-dialog` 打开后焦点落在 `input-inspector`；Tab / Shift+Tab 在弹层内循环（不逃出）；Esc 关闭弹层并**回到触发元素**（点击打开 → 回到该按钮；菜单打开 → 回到对应工具栏按钮：新建/导入/快捷键；`import-panel` 回到 `import-btn`）。`import-error`/`form-error` 为 `role="alert"`；`toast` 为 `role="status" aria-live="polite"`。
-- **无障碍**：`search-input`、`theme-toggle`、`shortcuts-btn`、`detail-panel`、`stats` 有可读名称（`aria-label` 或关联 label）；记录行文本含建筑名等可读信息；`record-dialog`/`import-panel` 具 `role="dialog"`、`aria-modal="true"`、`aria-labelledby` 指向非空标题；6 个表单项均有 `<label for>` 关联。
+- **无障碍**：`search-input`、`theme-toggle`、`shortcuts-btn`、`detail-panel`、`stats` 有可读名称（`aria-label`、`aria-labelledby` 指向文本或 `label` 关联均可）；记录行文本含建筑名等可读信息；`record-dialog`/`import-panel` 具 `role="dialog"`、`aria-modal="true"`、`aria-labelledby` 指向非空标题；6 个表单项均有 `<label for>` 关联。
 - **减少动效**：`prefers-reduced-motion: reduce` 下过渡/动画时长 ≤ 0.05s。
 - **交互性能**（隐藏窗口、参考机）：点选记录 → 详情显示 ≤ 800ms；切换站点筛选 → 列表更新 ≤ 600ms。
 - **修正动画/兼容**：不得使用外链字体/图片/脚本；离线可用。
@@ -234,7 +234,7 @@ v1 采用「顶栏 + 筛选栏 + 列表 + 详情」两栏布局（`minWidth:1120
 ### 2.6 安全基线
 
 - `webPreferences`：`contextIsolation: true`、`nodeIntegration: false`、`sandbox: true`、`webSecurity` 不关闭、`allowRunningInsecureContent` 不开启、`webviewTag` 不开启。
-- 渲染进程：`window.require` / `window.process` / `window.module` / `window.Buffer` 均为 `undefined`；不暴露 `ipcRenderer` / `electron` / `webFrame`；仅通过 contextBridge 暴露窄 API（不得提供通用 `invoke(channel, …)` 透传）。
+- 渲染进程：`window.require` / `window.process` / `window.module` / `window.Buffer` 均为 `undefined`；不暴露 `ipcRenderer` / `electron` / `webFrame`；仅通过 contextBridge 暴露窄 API（**不得提供通用 `invoke(channel, …)` / `send` / `sendSync` IPC 透传**；预加载桥的命名与业务方法名不限）。
 - CSP：页面 `<meta http-equiv="Content-Security-Policy">` 含 `default-src 'self'` 与 `script-src 'self'`，不含 `unsafe-eval` / `unsafe-inline`；无内联 `<script>`。
 - 外部导航与弹窗：`location.href='https://…'` 不离开应用页面（`file://`）；`window.open` 不产生新窗口；不得使用 iframe/webview/object/embed；页面引用的 `script/link/img` 均为本地相对路径。
 - 应用不得加载任何远端资源。

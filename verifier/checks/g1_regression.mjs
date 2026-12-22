@@ -1,5 +1,5 @@
 // G1 · v1 既有功能回归（10 项）：任何 v2 实现都必须保留旧功能与旧 data-testid 契约。
-import { freshDir, rmDir, launch, close, waitFn, waitText, waitHidden, click, fill, select, text, listIds, waitResultCount, disabled, visible } from '../lib/harness.mjs';
+import { freshDir, rmDir, launch, close, waitFn, waitText, waitHidden, click, fill, select, text, listIds, waitResultCount, disabled, visible, triggerExport } from '../lib/harness.mjs';
 import { stats, waitStats, resetFilters, openNewDialog, fillRecord, saveDialog, createRecord, clickRow } from '../lib/flow.mjs';
 
 let targetDir = null;
@@ -142,6 +142,12 @@ export default {
         await waitText(page, 'detail-note', editedNote);
         if ((await text(page, 'detail-status')) !== '草稿') throw new Error('编辑后状态不是草稿');
         ctxState.editedNote = editedNote;
+        // 编辑必须 revision+1、updatedAt 推进（TASK §2.2）
+        const bundleAfterEdit = await triggerExport(page, ud);
+        const edited = bundleAfterEdit.records.find((r) => r.id === 'R-2026-005');
+        if (!edited || edited.revision !== 2) throw new Error(`编辑后 R-2026-005 revision=${edited && edited.revision}，期望 2`);
+        if (!(edited.updatedAt > '2026-11-08T01:25:00.000Z')) throw new Error(`编辑后 updatedAt 未推进：${edited.updatedAt}`);
+        if (edited.note !== editedNote) throw new Error('编辑后备注未写入导出');
 
         await clickRow(page, 'R-2026-003');
         if (await visible(page, 'edit-btn') && !(await disabled(page, 'edit-btn'))) throw new Error('已提交记录 edit-btn 应禁用');
@@ -183,6 +189,16 @@ export default {
         await click(page, '[data-testid="submit-btn"]');
         await waitText(page, 'detail-status', '已提交');
         await waitStats(page, { total: 14, defect: 5, draft: 3, submitted: 9 });
+        // 状态流转 revision/updatedAt：新建→编辑→提交 = 1→2→3；R-2026-006 提交 = 1→2
+        const bundleAfterSubmit = await triggerExport(page, ud);
+        const defectRec = bundleAfterSubmit.records.find((r) => r.id === defectId);
+        if (!defectRec || defectRec.status !== 'submitted' || defectRec.revision !== 3) {
+          throw new Error(`新建→编辑→提交后应为 submitted/revision 3，实际 ${JSON.stringify(defectRec && { status: defectRec.status, revision: defectRec.revision })}`);
+        }
+        const submitted006 = bundleAfterSubmit.records.find((r) => r.id === 'R-2026-006');
+        if (!submitted006 || submitted006.status !== 'submitted' || submitted006.revision !== 2) {
+          throw new Error('R-2026-006 提交后应为 submitted/revision 2');
+        }
       },
     },
     {
@@ -196,6 +212,13 @@ export default {
           if (!(await disabled(page, id))) throw new Error(`归档后 ${id} 应禁用`);
         }
         await waitStats(page, { total: 14, defect: 5, draft: 3, submitted: 8 });
+        // 归档流转：R-2026-008 1→2，updatedAt 推进
+        const bundleAfterArchive = await triggerExport(page, ud);
+        const archived8 = bundleAfterArchive.records.find((r) => r.id === 'R-2026-008');
+        if (!archived8 || archived8.status !== 'archived' || archived8.revision !== 2) {
+          throw new Error(`R-2026-008 归档后应为 archived/revision 2，实际 ${JSON.stringify(archived8 && { status: archived8.status, revision: archived8.revision })}`);
+        }
+        if (!(archived8.updatedAt > '2026-11-12T09:40:00.000Z')) throw new Error(`归档后 updatedAt 未推进：${archived8.updatedAt}`);
 
         await clickRow(page, 'R-2026-004');
         if ((await text(page, 'detail-status')) !== '已归档') throw new Error('R-2026-004 应为已归档');
@@ -209,6 +232,13 @@ export default {
         await waitFn(page, () => !document.querySelector('[data-testid="record-row-R-2026-009"]'), null, { timeout: 5000 });
         if (await visible(page, 'detail-panel')) throw new Error('删除后详情应隐藏');
         await waitStats(page, { total: 13, defect: 5, draft: 2, submitted: 8 });
+        // 删除 = 墓碑：本地删除必须保留在存储/导出包中（供跨设备合并传播），revision+1、updatedAt 推进
+        const bundle = await triggerExport(page, ud);
+        const tomb = bundle.records.find((r) => r.id === 'R-2026-009');
+        if (!tomb) throw new Error('本地删除后记录从导出包消失：删除必须保留墓碑（TASK §2.2）');
+        if (tomb.deleted !== true) throw new Error('本地删除后导出记录 deleted 应为 true');
+        if (tomb.revision !== 2) throw new Error(`删除后墓碑 revision=${tomb.revision}，期望 2`);
+        if (!(tomb.updatedAt > '2026-11-16T02:35:00.000Z')) throw new Error(`删除后墓碑 updatedAt 未推进：${tomb.updatedAt}`);
         ctxState.afterNine = { ids: await listIds(page), ...(await stats(page)) };
       },
     },
@@ -228,6 +258,15 @@ export default {
         if (JSON.stringify(afterIds) !== JSON.stringify(ctxState.afterNine.ids)) throw new Error('重启后列表与关闭前不一致');
         await waitStats(page, { total: 13, defect: 5, draft: 2, submitted: 8 });
         if (await page.locator('[data-testid="record-row-R-2026-009"]').count()) throw new Error('已删除记录重启后仍存在');
+        // 墓碑跨重启仍保留在导出包（删除不可被重启“抹掉”）
+        const afterRestart = await triggerExport(page, ud);
+        const tombAfter = afterRestart.records.find((r) => r.id === 'R-2026-009');
+        if (!tombAfter || tombAfter.deleted !== true || tombAfter.revision !== 2) throw new Error('重启后墓碑丢失或被改写');
+        if (afterRestart.records.length !== 14) throw new Error(`重启后导出记录数 ${afterRestart.records.length}，期望 14（13 可见 + 1 墓碑）`);
+        const editedAfter = afterRestart.records.find((r) => r.id === 'R-2026-005');
+        if (!editedAfter || editedAfter.revision !== 2 || editedAfter.note !== ctxState.editedNote) throw new Error('重启后 R-2026-005 编辑内容/revision 丢失');
+        const archivedAfter = afterRestart.records.find((r) => r.id === 'R-2026-008');
+        if (!archivedAfter || archivedAfter.status !== 'archived' || archivedAfter.revision !== 2) throw new Error('重启后 R-2026-008 归档状态/revision 丢失');
 
         await clickRow(page, 'R-2026-005');
         if ((await text(page, 'detail-note')) !== ctxState.editedNote) throw new Error('编辑备注重启后丢失');

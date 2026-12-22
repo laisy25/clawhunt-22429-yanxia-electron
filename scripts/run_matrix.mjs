@@ -1,6 +1,7 @@
-// 证据矩阵：对参考解（两轮）/ 独立替代 / 初始 v1 / 三个负例依次跑黑盒 verifier，落盘 txt+json+matrix。
+// 证据矩阵：对参考解（两轮）/ 独立替代 / 初始 v1 / 三个负例跑黑盒 verifier，落盘 txt+json+matrix。
+// 7 个目标并发执行（各自 VERIFIER_TAG=matrix-<name> 隔离 .tmp 与清理范围）；约 3.5–4.5 分钟。
 //   node scripts/run_matrix.mjs [names...]
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -22,38 +23,50 @@ const ALL = [
 const wanted = process.argv.slice(2);
 const runs = wanted.length ? ALL.filter((r) => wanted.includes(r.name)) : ALL;
 
-const matrix = [];
-for (const run of runs) {
-  const jsonOut = path.join('evidence', `${run.name}.json`);
-  const started = Date.now();
-  const res = spawnSync(process.execPath, ['verifier/run_verifier.mjs', '--target', run.target, '--json', jsonOut], {
-    cwd: root,
-    encoding: 'utf8',
-    timeout: 900000,
-    maxBuffer: 8 * 1024 * 1024,
+function runOne(run) {
+  return new Promise((resolve) => {
+    const tag = `matrix-${run.name}`;
+    const jsonOut = path.join('evidence', `${run.name}.json`);
+    const started = Date.now();
+    const child = spawn(process.execPath, ['verifier/run_verifier.mjs', '--target', run.target, '--json', jsonOut], {
+      cwd: root,
+      env: { ...process.env, VERIFIER_TAG: tag },
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    let out = '';
+    child.stdout.on('data', (d) => {
+      out += d;
+    });
+    child.stderr.on('data', (d) => {
+      out += d;
+    });
+    child.on('exit', (code) => {
+      const elapsed = ((Date.now() - started) / 1000).toFixed(1);
+      const header = `# target=${run.target}  at=${new Date().toISOString()}  exit=${code}  elapsed=${elapsed}s\n`;
+      fs.writeFileSync(path.join(evidenceDir, `${run.name}.txt`), `${header}\n${out}`.replace(/\r\n/g, '\n'), 'utf8');
+      let report = null;
+      try {
+        report = JSON.parse(fs.readFileSync(path.join(root, jsonOut), 'utf8'));
+      } catch {
+        /* 保留原始输出 */
+      }
+      resolve({
+        name: run.name,
+        label: run.label,
+        target: run.target,
+        resolved: report ? report.resolved : false,
+        passed: report ? report.passed : 0,
+        total: report ? report.total : 0,
+        groups: report ? report.groups.map((g) => ({ id: g.id, passed: g.passed, total: g.total })) : [],
+        exit: code,
+        elapsedSeconds: Number(elapsed),
+      });
+    });
   });
-  const out = `${res.stdout || ''}${res.stderr || ''}`;
-  const header = `# target=${run.target}  at=${new Date().toISOString()}  exit=${res.status}  elapsed=${((Date.now() - started) / 1000).toFixed(1)}s\n`;
-  fs.writeFileSync(path.join(evidenceDir, `${run.name}.txt`), `${header}\n${out}`.replace(/\r\n/g, '\n'), 'utf8');
-  let report = null;
-  try {
-    report = JSON.parse(fs.readFileSync(path.join(root, jsonOut), 'utf8'));
-  } catch {
-    /* 保留原始输出 */
-  }
-  matrix.push({
-    name: run.name,
-    label: run.label,
-    target: run.target,
-    resolved: report ? report.resolved : false,
-    passed: report ? report.passed : 0,
-    total: report ? report.total : 0,
-    groups: report ? report.groups.map((g) => ({ id: g.id, passed: g.passed, total: g.total })) : [],
-    exit: res.status,
-    elapsedSeconds: Number(((Date.now() - started) / 1000).toFixed(1)),
-  });
-  console.log(`${run.name}: ${report ? `${report.passed}/${report.total} RESOLVED=${report.resolved}` : 'no report'} (${((Date.now() - started) / 1000).toFixed(1)}s)`);
 }
+
+const matrix = await Promise.all(runs.map(runOne));
+for (const row of matrix) console.log(`${row.name}: ${row.passed}/${row.total} RESOLVED=${row.resolved} (${row.elapsedSeconds}s)`);
 
 const file = path.join(evidenceDir, 'matrix.json');
 let existing = [];
@@ -82,6 +95,6 @@ for (const row of ordered) {
   lines.push(`| ${row.name} | ${row.label} | ${g('G1')} | ${g('G2')} | ${g('G3')} | ${g('G4')} | ${g('G5')} | ${g('G6')} | ${g('G7')} | **${row.passed}/${row.total}** | ${row.resolved ? '**true**' : 'false'} |`);
 }
 lines.push('');
-lines.push('复跑命令：`node scripts/run_matrix.mjs`（原始输出见 `evidence/<name>.txt`，逐项明细见 `evidence/<name>.json`）。');
+lines.push('复跑命令：`node scripts/run_matrix.mjs`（7 个目标并发、各自 `VERIFIER_TAG=matrix-<name>` 隔离，约 4 分钟；原始输出见 `evidence/<name>.txt`，逐项明细见 `evidence/<name>.json`）。');
 fs.writeFileSync(path.join(evidenceDir, 'matrix.md'), `${lines.join('\n')}\n`, 'utf8');
 console.log('matrix written:', ordered.length, 'rows');

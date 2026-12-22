@@ -218,6 +218,18 @@ export function bundleInvalid(kind) {
       return { schema: 2, records: [{ ...good(), id: 'R-Z9Q8-0103', condition: 'defect', severity: 0 }] };
     case 'record-extra-missing':
       return { schema: 2, records: [{ ...good(), id: 'R-Z9Q8-0104', revision: 0 }] };
+    case 'record-id':
+      return { schema: 2, records: [{ ...good(), id: 'bad id!' }] };
+    case 'record-inspector':
+      return { schema: 2, records: [{ ...good(), id: 'R-Z9Q8-0106', inspector: '   ' }] };
+    case 'record-note':
+      return { schema: 2, records: [{ ...good(), id: 'R-Z9Q8-0107', note: '长'.repeat(201) }] };
+    case 'record-checkpoint':
+      return { schema: 2, records: [{ ...good(), id: 'R-Z9Q8-0108', checkpointId: 'CP-99' }] };
+    case 'record-deleted':
+      return { schema: 2, records: [{ ...good(), id: 'R-Z9Q8-0109', deleted: 'yes' }] };
+    case 'record-updated':
+      return { schema: 2, records: [{ ...good(), id: 'R-Z9Q8-0110', updatedAt: '2026-12-03 10:00' }] };
     case 'dup':
       return { schema: 2, records: [good(), { ...good(), note: '重复编号的另一条' }] };
     case 'atomic':

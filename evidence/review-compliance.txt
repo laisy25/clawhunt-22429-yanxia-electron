@@ -1,0 +1,9 @@
+# verifier 独立复核 · 合规探针原始摘要（最终快照，2026-12-22）
+# 复核人：bid-22429/verifier-reviewer（未参与实现）；快照：verifier 主体 18:10:06、18:37:54 仅 G6-01（g6_security.mjs）修复；solution 自 17:46 未变。
+# 方法：把 solution/ 复制为 .tmp/review-cmp-XX，做「不改变 TASK 明示外部契约」的实现改动；用 VERIFIER_TAG=review-final 跑全量 verifier。
+# 判据：仍 62/62、RESOLVED: true 即 killed=no（未误杀）；若 FAIL 即误杀。
+# 最终结果：4/4 通过（0 误杀），均为 18:37:54 G6-01 修复后复跑。修复前旧快照（17:35–17:46）中 CMP-02/CMP-04 曾分别被 G6-01/G5-10 误杀（61/62），作者修复后复测通过，详见 docs/VERIFIER_REVIEW.md §3/§7。
+CMP-01 v2 内部持久化改名并包一层：eaves-v2.json→state.json、顶层 {deviceId,records}→{schema,envelope:{deviceId,records}}（src/store.js） | target=.tmp/review-cmp-01 | cmd=VERIFIER_TAG=review-final node verifier/run_verifier.mjs --target .tmp/review-cmp-01 --json .tmp/review-out/final-cmp-01.json | SCORE: 62/62 | RESOLVED: true | killed=no
+CMP-02 preload 桥与 IPC 通道重命名：window.eaves→window.electronAPI、eaves:*→yx:*（src/preload.js、src/main.js、src/renderer/app.js） | target=.tmp/review-cmp-02 | cmd=VERIFIER_TAG=review-final node verifier/run_verifier.mjs --target .tmp/review-cmp-02 --json .tmp/review-out/final-cmp-02.json | SCORE: 62/62 | RESOLVED: true | killed=no | note=旧快照 G6-01 曾因桥名白名单误杀（61/62），修复后通过
+CMP-03 记录行渲染由 innerHTML 改为 DOM API 逐节点构建，并改主题强调色（#a8432c→#2f5d8a 等）（src/renderer/app.js、styles.css） | target=.tmp/review-cmp-03 | cmd=VERIFIER_TAG=review-final node verifier/run_verifier.mjs --target .tmp/review-cmp-03 --json .tmp/review-out/final-cmp-03.json | SCORE: 62/62 | RESOLVED: true | killed=no
+CMP-04 detail-panel / stats 可读名称由 aria-label 改为 aria-labelledby 指向既有标题与 sr-only 文本（src/renderer/index.html） | target=.tmp/review-cmp-04 | cmd=VERIFIER_TAG=review-final node verifier/run_verifier.mjs --target .tmp/review-cmp-04 --json .tmp/review-out/final-cmp-04.json | SCORE: 62/62 | RESOLVED: true | killed=no | note=旧快照 G5-10 只认 aria-label 曾误杀（61/62），修复后通过

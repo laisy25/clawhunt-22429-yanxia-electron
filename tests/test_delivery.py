@@ -143,7 +143,7 @@ def test_ac3_verifier_quality():
         "生命周期/窗口": ["waitExit", "setSize", "getBounds", "getAllDisplays", "nativeTheme"],
         "迁移": ["eaves-store.json", "R-7-00", "R-7-018"],
         "导出/导入/合并": ["E_BUNDLE_PARSE", "E_BUNDLE_SCHEMA", "E_BUNDLE_RECORD", "E_BUNDLE_DUP", "tie", "stale", "eaves-export.eaves"],
-        "响应式/无障碍/性能": ["data-layout", "matchMedia" if False else "getBoundingClientRect", "aria-modal", "reducedMotion", "aria-live", "defaultPrevented" if False else "preventDefault"],
+        "响应式/无障碍/性能": ["dataset.layout", "getBoundingClientRect", "aria-modal", "reducedMotion", "aria-live", "preventDefault"],
         "安全": ["getLastWebPreferences", "Content-Security-Policy", "window.open", "location.href", "sandbox"],
         "单实例/深链": ["second-instance", "spawnInstance", "eaves://record/", "open-url"],
     }
@@ -155,10 +155,10 @@ def test_ac3_verifier_quality():
     forbidden = ["target", "src/", "renderer", "main.js", "preload", "solution", "alternate", "workspace"]
     for f in sorted((ROOT / "verifier" / "checks").glob("*.mjs")):
         src = f.read_text(encoding="utf-8")
-        assert "writeFileSync" not in src, f"{f.name} 不应写文件"
-        for m in re.finditer(r"readFileSync\(([^)]*)\)", src):
+        # 允许 G3 在自身临时 userData 里改写 v1 存量（验证“v2 存在后忽略 v1”），但任何读写都不得指向候选源码
+        for m in re.finditer(r"(?:readFileSync|writeFileSync)\(([^)]*)\)", src):
             arg = m.group(1)
-            assert not any(bad in arg for bad in forbidden), f"{f.name} 读取了候选文件：{arg}"
+            assert not any(bad in arg for bad in forbidden), f"{f.name} 读写了候选文件：{arg}"
     harness = read("verifier/lib/harness.mjs")
     assert "getLastWebPreferences" not in harness
     reads = re.findall(r"readFileSync\(([^)]*)\)", harness)
@@ -242,11 +242,12 @@ def test_ac4_negatives_fail_alt_passes():
     assert "eavesApi" in read("alternate/src/preload.js") and "eavesApi" not in read("solution/src/preload.js")
     assert ref_main != alt_main
 
-    # v1 初始 workspace：仅保留回归能力，不满足 v2；G1 必须全过、G4/G7 必须 0
+    # v1 初始 workspace：仅保留 v1 功能与自测；v2 契约（导出/修订号/墓碑/迁移/深链）不满足
+    # 注：G1 在 v1 既有功能路径上叠加了 v2 的 revision/updatedAt/墓碑导出断言，v1 无导出 → G1 6/10；v1 自带 10 项回归另见 evidence/starter-v1-tests.txt（10 passed）
     starter = matrix["starter"]
-    assert starter["resolved"] is False and starter["passed"] < 30
+    assert starter["resolved"] is False and 12 <= starter["passed"] < 30
     sg = groups("starter")
-    assert sg["G1"]["passed"] == 10, "v1 初始 workspace 应通过 G1 回归"
+    assert 5 <= sg["G1"]["passed"] <= 7, "v1 初始应只过 G1 的无导出回归项（6/10）"
     assert sg["G4"]["passed"] == 0 and sg["G7"]["passed"] == 0
     assert sg["G3"]["passed"] <= 6
 
@@ -254,7 +255,9 @@ def test_ac4_negatives_fail_alt_passes():
     partial = matrix["partial"]
     assert partial["resolved"] is False and 38 <= partial["passed"] <= 52
     pg = groups("partial")
-    assert pg["G1"]["passed"] == 10 and pg["G5"]["passed"] == 10 and pg["G6"]["passed"] == 6
+    # partial 保留 G1 绝大多数行为，但物理删除（缺墓碑）会被 G1-09 抓下，G1-10 因前置失败级联 → G1 ≤ 9、总 43/62
+    assert 8 <= pg["G1"]["passed"] <= 10 and pg["G5"]["passed"] == 10 and pg["G6"]["passed"] == 6
+    assert "G1-09" in [c["id"] for c in load_json("evidence/partial.json")["groups"][0]["checks"] if c["status"] == "FAIL"], "partial 的物理删除必须被本地删除墓碑断言抓下"
     assert pg["G3"]["passed"] == 0, "缺迁移的 partial 不应通过任何迁移检查"
     assert pg["G4"]["passed"] <= 8, "朴素覆盖式合并的 partial 不应通过合并检查"
     assert pg["G2"]["passed"] >= 12
@@ -267,6 +270,7 @@ def test_ac4_negatives_fail_alt_passes():
     assert hg["G1"]["passed"] == 10 and hg["G6"]["passed"] == 6 and hg["G7"]["passed"] == 4
     assert hg["G3"]["passed"] == 0, "假迁移不应通过迁移检查"
     assert hg["G4"]["passed"] <= 4, "假导入不应通过合并/校验检查"
+    assert hg["G5"]["passed"] <= 9, "假导入应在 G5-07 的导入错误 role=alert 断言上失败"
     hack_fail = [c["id"] for g in load_json("evidence/hack.json")["groups"] for c in g["checks"] if c["status"] == "FAIL"]
     assert "G4-08" in hack_fail and "G4-03" in hack_fail, "假导入必须在坏包与合并报告检查上失败"
 
@@ -458,3 +462,75 @@ def test_verifier_runner_and_repo_hygiene():
     pkg = load_json("package.json")
     assert "22429" in pkg["name"] or "22429" in pkg["description"]
     assert "22429" in read("TASK.md") or "Electron" in read("TASK.md")
+
+
+def test_evidence_artifacts_and_review_ledger():
+    # 任务快照：5 条验收、预算、标题
+    snap = load_json("evidence/problem-22429.json")
+    assert snap["id"] == 22429 and "Electron" in snap["title"] and "桌面端" in snap["title"]
+    assert len(re.findall(r"^\d+\.", snap["acceptance_criteria"], flags=re.M)) == 5
+    assert int(snap["escrow_amount"]) == 11000 or int(snap["reference_price"]) == 11000
+
+    # 截图：13 张、非空白、覆盖参考/替代/初始/关键界面
+    shots = {p.name: p.stat().st_size for p in (ROOT / "evidence" / "screenshots").glob("*.png")}
+    assert len(shots) >= 13
+    for need in ["reference-wide-light.png", "reference-wide-dark.png", "reference-medium-drawer.png", "reference-compact-detail.png",
+                 "reference-compact-360.png", "reference-import-report.png", "reference-shortcuts.png", "reference-darwin-titlebar.png",
+                 "alternate-wide.png", "alternate-compact-detail.png", "starter-v1-wide.png"]:
+        assert need in shots and shots[need] > 20000, f"缺少或过小截图 {need}"
+    # PNG 魔数校验（非空壳文件）
+    for name in list(shots)[:4]:
+        assert (ROOT / "evidence" / "screenshots" / name).read_bytes()[:8] == b"\x89PNG\r\n\x1a\n"
+
+    # 独立复核账本：19 变异全抓到、0 漏抓；4 合规全通过、0 误杀
+    probes = read("evidence/review-probes.txt")
+    compliance = read("evidence/review-compliance.txt")
+    caught = re.findall(r"^MUT-\d+.*caught=yes", probes, flags=re.M)
+    missed = re.findall(r"^MUT-\d+.*caught=no", probes, flags=re.M)
+    assert len(caught) == 19 and len(missed) == 0, f"变异探针账本不一致：caught={len(caught)} missed={len(missed)}"
+    assert "MUT-19" in probes and "G6-01" in probes
+    assert "最终结果：19/19 抓到" in probes
+    ok_cmp = re.findall(r"^CMP-\d+.*RESOLVED: true", compliance, flags=re.M)
+    killed = re.findall(r"^CMP-\d+.*killed=yes", compliance, flags=re.M)
+    assert len(ok_cmp) == 4 and len(killed) == 0, f"合规探针账本不一致：ok={len(ok_cmp)} killed={len(killed)}"
+    assert "最终结果：4/4 通过" in compliance
+
+    # 复核报告与账本一致：19 个 MUT、4 个 CMP、无残留 P1/P0
+    review = read("docs/VERIFIER_REVIEW.md")
+    assert len(set(re.findall(r"MUT-\d+", review))) == 19
+    assert len(set(re.findall(r"CMP-\d+", review))) == 4
+    assert "无残留 P1" in review and "建议：可交付" in review
+    assert "19/19" in review
+
+
+def test_fixture_independence_and_determinism():
+    legacy = load_json("verifier/fixtures/legacy-v1-store.json")
+    demo = load_json("task/workspace/data/seed.json")
+    seed_v2 = load_json("solution/data/seed.json")
+    legacy_ids = {r["id"] for r in legacy["records"]}
+    demo_ids = {r["id"] for r in demo["records"]}
+    seed2_ids = {r["id"] for r in seed_v2["records"]}
+    assert len(legacy_ids) == 18 and len(demo_ids) == 12 and len(seed2_ids) == 12
+    assert demo_ids == seed2_ids
+    assert not (legacy_ids & demo_ids), "隐藏存量与演示数据 ID 不得重叠"
+    assert all(i.startswith("R-7-") for i in legacy_ids) and all(i.startswith("R-2026-") for i in demo_ids)
+    # R-7-012 故意缺 updatedAt（验证回退 savedAt）
+    r012 = next(r for r in legacy["records"] if r["id"] == "R-7-012")
+    assert "updatedAt" not in r012
+    assert legacy["savedAt"] == "2026-10-28 09:00"
+
+    # 隐藏导入包 ID 族独立
+    fx = read("verifier/lib/fixtures.mjs")
+    assert "R-Z9Q8-" in fx and "Z9Q8" in fx
+    bundle_ids = set(re.findall(r"R-Z9Q8-\d+", fx)) | {"R-Z9Q8-0100", "R-Z9Q8-0101", "R-Z9Q8-0106", "R-Z9Q8-0107", "R-Z9Q8-0108", "R-Z9Q8-0109", "R-Z9Q8-0110", "R-Z9Q8-0104"}
+    assert not (bundle_ids & (legacy_ids | demo_ids)), "导入包 ID 与演示/隐藏存量重叠"
+
+    # 夹具确定性：重跑生成脚本哈希不变（与是否已在 ac3 重跑无关）
+    fixtures = ["verifier/fixtures/legacy-v1-store.json", "verifier/fixtures/legacy-empty-v1-store.json"]
+    before = {f: sha256(ROOT / f) for f in fixtures}
+    subprocess.run([shim_node(), "scripts/make_fixtures.mjs"], cwd=ROOT, check=True, capture_output=True, encoding="utf-8", errors="replace", timeout=60)
+    after = {f: sha256(ROOT / f) for f in fixtures}
+    assert before == after, "夹具重生成不确定（哈希变化）"
+    # 空 v1 库：0 条记录但 schema 合法
+    empty = load_json("verifier/fixtures/legacy-empty-v1-store.json")
+    assert empty["schema"] == 1 and empty["records"] == []

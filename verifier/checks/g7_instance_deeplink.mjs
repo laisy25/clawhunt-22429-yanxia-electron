@@ -46,6 +46,8 @@ export default {
         if ((await text(page, 'detail-checkpoint')) !== '望江楼 · 梁架') throw new Error('深链定位记录内容不符');
         const wins = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().length);
         if (wins !== 1) throw new Error(`首实例窗口数 ${wins}，期望 1`);
+        const shown = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().some((win) => win.isVisible()));
+        if (shown) throw new Error('隐藏模式（EAVES_TEST_HIDDEN=1）下 second-instance 不得显示窗口');
         const alive = await app.evaluate(({ app: electronApp }) => electronApp.isReady());
         if (!alive) throw new Error('首实例不应被第二实例影响');
       },
@@ -59,6 +61,8 @@ export default {
         await sleep(400);
         const wins = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().length);
         if (wins !== 1) throw new Error(`窗口数 ${wins}，期望 1`);
+        const shown = await app.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().some((win) => win.isVisible()));
+        if (shown) throw new Error('隐藏模式下无深链 second-instance 不得显示窗口');
         if ((await text(page, 'detail-id')) !== 'R-2026-002') throw new Error('无参第二实例不应改变当前详情');
         await clickRow(page, 'R-2026-001');
         await waitText(page, 'detail-id', 'R-2026-001');
