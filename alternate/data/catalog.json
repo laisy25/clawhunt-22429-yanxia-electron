@@ -1,0 +1,29 @@
+{
+  "app": "檐下",
+  "subtitle": "古建巡检档案台",
+  "organization": "古城保护研究所",
+  "sites": [
+    { "id": "S-01", "name": "望江楼", "level": "省级文保", "address": "东城区江岸路 1 号" },
+    { "id": "S-02", "name": "文庙大成殿", "level": "全国重点文保", "address": "东城区学府街 9 号" },
+    { "id": "S-03", "name": "盐运司旧址", "level": "省级文保", "address": "南城区盐仓巷 3 号" },
+    { "id": "S-04", "name": "钟楼", "level": "全国重点文保", "address": "中心区鼓楼广场" },
+    { "id": "S-05", "name": "青石巷 12 号民居", "level": "市级文保", "address": "西城区青石巷 12 号" },
+    { "id": "S-06", "name": "石拱桥", "level": "市级文保", "address": "北城区河沿路" }
+  ],
+  "checkpoints": [
+    { "id": "CP-01", "siteId": "S-01", "name": "屋面" },
+    { "id": "CP-02", "siteId": "S-01", "name": "梁架" },
+    { "id": "CP-03", "siteId": "S-01", "name": "台基" },
+    { "id": "CP-04", "siteId": "S-02", "name": "屋面" },
+    { "id": "CP-05", "siteId": "S-02", "name": "梁架" },
+    { "id": "CP-06", "siteId": "S-02", "name": "墙体" },
+    { "id": "CP-07", "siteId": "S-03", "name": "墙体" },
+    { "id": "CP-08", "siteId": "S-03", "name": "门窗" },
+    { "id": "CP-09", "siteId": "S-03", "name": "排水" },
+    { "id": "CP-10", "siteId": "S-04", "name": "梁架" },
+    { "id": "CP-11", "siteId": "S-04", "name": "台基" },
+    { "id": "CP-12", "siteId": "S-05", "name": "墙体" },
+    { "id": "CP-13", "siteId": "S-05", "name": "屋面" },
+    { "id": "CP-14", "siteId": "S-06", "name": "桥面与石构" }
+  ]
+}

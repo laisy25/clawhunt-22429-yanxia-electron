@@ -1,0 +1,9 @@
+﻿{
+  "name": "eaves-v2-empty",
+  "productName": "檐下",
+  "version": "0.0.1",
+  "private": true,
+  "description": "负例 empty：空壳（只有窗口与占位文字）",
+  "main": "src/main.js",
+  "devDependencies": { "electron": "45.8.2" }
+}

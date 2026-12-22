@@ -1,0 +1,15 @@
+{
+  "name": "eaves-v2-partial",
+  "productName": "檐下",
+  "version": "2.0.0",
+  "private": true,
+  "description": "负例 partial：只做平台/响应式/安全，缺 v1 迁移、正确合并/墓碑与深链（不完整实现）",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node ../scripts/launch.mjs .",
+    "test": "node --test tests/v1.test.mjs tests/v2.test.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2"
+  }
+}

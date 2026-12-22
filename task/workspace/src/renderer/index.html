@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>檐下 · 古建巡检档案台</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell" data-testid="app-shell">
+    <header class="titlebar" data-testid="titlebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">檐</span>
+        <span class="brand-text">
+          <strong>檐下</strong>
+          <small>古建巡检档案台</small>
+        </span>
+      </div>
+      <div class="search-wrap">
+        <label class="sr-only" for="search">搜索记录</label>
+        <input id="search" data-testid="search-input" type="search" placeholder="搜索记录、巡检人、备注…" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="titlebar-actions">
+        <button type="button" class="btn btn-primary" data-testid="new-btn">＋ 新建巡检</button>
+      </div>
+    </header>
+
+    <div class="filter-bar" data-testid="filter-bar" role="search" aria-label="筛选记录">
+      <label class="field-inline">建筑
+        <select data-testid="site-select" aria-label="按建筑筛选"></select>
+      </label>
+      <label class="field-inline">状况
+        <select data-testid="condition-select" aria-label="按状况筛选">
+          <option value="all">全部</option>
+          <option value="good">完好</option>
+          <option value="watch">关注</option>
+          <option value="defect">隐患</option>
+        </select>
+      </label>
+      <label class="field-inline">状态
+        <select data-testid="status-select" aria-label="按状态筛选">
+          <option value="all">全部</option>
+          <option value="draft">草稿</option>
+          <option value="submitted">已提交</option>
+          <option value="archived">已归档</option>
+        </select>
+      </label>
+      <span class="result-count">共 <b data-testid="result-count">0</b> 条</span>
+      <span class="stats" data-testid="stats" aria-label="统计">
+        <span>全部 <b data-testid="stat-total">0</b></span>
+        <span>隐患 <b data-testid="stat-defect">0</b></span>
+        <span>草稿 <b data-testid="stat-draft">0</b></span>
+        <span>已提交 <b data-testid="stat-submitted">0</b></span>
+      </span>
+    </div>
+
+    <main class="workspace">
+      <section class="list-view" data-testid="list-view" aria-label="巡检记录列表">
+        <div class="list-head">
+          <h2>巡检记录</h2>
+          <span class="list-hint">按巡检时间倒序</span>
+        </div>
+        <div class="record-list" data-testid="record-list" role="list"></div>
+        <div class="empty" data-testid="list-empty" hidden>没有符合条件的记录</div>
+      </section>
+
+      <aside class="detail-panel" data-testid="detail-panel" aria-label="记录详情" hidden>
+        <div class="detail-head">
+          <h2 id="detail-title">记录详情</h2>
+          <span class="badge" data-testid="detail-status"></span>
+        </div>
+        <dl class="detail-grid">
+          <div><dt>记录编号</dt><dd data-testid="detail-id"></dd></div>
+          <div><dt>巡检点</dt><dd data-testid="detail-checkpoint"></dd></div>
+          <div><dt>建筑</dt><dd data-testid="detail-site"></dd></div>
+          <div><dt>巡检人</dt><dd data-testid="detail-inspector"></dd></div>
+          <div><dt>巡检时间</dt><dd data-testid="detail-time"></dd></div>
+          <div><dt>状况</dt><dd data-testid="detail-condition"></dd></div>
+          <div><dt>严重度</dt><dd data-testid="detail-severity"></dd></div>
+        </dl>
+        <div class="detail-note">
+          <h3>备注</h3>
+          <p data-testid="detail-note"></p>
+        </div>
+        <div class="detail-actions">
+          <button type="button" class="btn" data-testid="edit-btn">编辑</button>
+          <button type="button" class="btn btn-primary" data-testid="submit-btn">提交</button>
+          <button type="button" class="btn" data-testid="archive-btn">归档</button>
+          <button type="button" class="btn btn-danger" data-testid="delete-btn">删除</button>
+        </div>
+      </aside>
+    </main>
+
+    <div class="overlay" data-testid="record-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" hidden>
+      <div class="dialog">
+        <h2 id="dialog-title">新建巡检</h2>
+        <form class="form" id="record-form" novalidate>
+          <div class="form-row">
+            <label for="input-inspector">巡检人</label>
+            <input id="input-inspector" data-testid="input-inspector" type="text" maxlength="20" autocomplete="off" placeholder="1–20 个字">
+          </div>
+          <div class="form-row">
+            <label for="input-checkpoint">巡检点</label>
+            <select id="input-checkpoint" data-testid="input-checkpoint"></select>
+          </div>
+          <div class="form-row">
+            <label for="input-time">巡检时间（东八区）</label>
+            <input id="input-time" data-testid="input-time" type="text" placeholder="2026-12-20 10:00" autocomplete="off">
+          </div>
+          <div class="form-row form-row-split">
+            <div>
+              <label for="input-condition">状况</label>
+              <select id="input-condition" data-testid="input-condition">
+                <option value="good">完好</option>
+                <option value="watch">关注</option>
+                <option value="defect">隐患</option>
+              </select>
+            </div>
+            <div>
+              <label for="input-severity">严重度</label>
+              <select id="input-severity" data-testid="input-severity">
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="input-note">备注（最多 200 字）</label>
+            <textarea id="input-note" data-testid="input-note" rows="3" maxlength="200"></textarea>
+          </div>
+          <p class="form-error" data-testid="form-error" role="alert" hidden></p>
+          <div class="dialog-actions">
+            <button type="button" class="btn" data-testid="dialog-cancel">取消</button>
+            <button type="submit" class="btn btn-primary" data-testid="dialog-save">保存</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="overlay" data-testid="about-dialog" role="dialog" aria-modal="true" aria-labelledby="about-title" hidden>
+      <div class="dialog dialog-small">
+        <h2 id="about-title">关于檐下</h2>
+        <p class="about-text"><strong>檐下 · 古建巡检档案台</strong></p>
+        <p class="about-text">古城保护研究所 · 巡检档案（虚构演示数据）</p>
+        <p class="about-text">v1.0.0 · Windows 桌面端 · 本地离线运行</p>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-primary" data-testid="about-close">知道了</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" data-testid="toast" role="status" aria-live="polite" hidden></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

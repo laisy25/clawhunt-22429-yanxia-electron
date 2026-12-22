@@ -1,0 +1,27 @@
+{
+  "name": "clawhunt-22429-yanxia-electron",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ClawHunt #22429 — 檐下 YANXIA：Electron 桌面端 · 跨端适配 · 专家题交付包（任务说明 / 初始 workspace / 参考解 / verifier / 替代实现 / 负例）",
+  "workspaces": [
+    "task/workspace",
+    "solution",
+    "alternate",
+    "negative/partial",
+    "negative/hack",
+    "negative/empty"
+  ],
+  "scripts": {
+    "start": "node scripts/launch.mjs task/workspace",
+    "start:solution": "node scripts/launch.mjs solution",
+    "test:v1": "node --test task/workspace/tests/v1.test.mjs",
+    "test:solution": "node --test solution/tests/v1.test.mjs solution/tests/v2.test.mjs",
+    "test:alternate": "node --test alternate/tests/v1.test.mjs",
+    "verify": "node verifier/run_verifier.mjs --target solution",
+    "test:delivery": "python -m pytest tests -q"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "playwright-core": "1.66.1"
+  }
+}

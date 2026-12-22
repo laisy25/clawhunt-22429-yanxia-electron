@@ -1,0 +1,331 @@
+[
+  {
+    "name": "reference",
+    "label": "参考解（v2）",
+    "target": "solution",
+    "resolved": true,
+    "passed": 62,
+    "total": 62,
+    "groups": [
+      {
+        "id": "G1",
+        "passed": 10,
+        "total": 10
+      },
+      {
+        "id": "G2",
+        "passed": 13,
+        "total": 13
+      },
+      {
+        "id": "G3",
+        "passed": 8,
+        "total": 8
+      },
+      {
+        "id": "G4",
+        "passed": 11,
+        "total": 11
+      },
+      {
+        "id": "G5",
+        "passed": 10,
+        "total": 10
+      },
+      {
+        "id": "G6",
+        "passed": 6,
+        "total": 6
+      },
+      {
+        "id": "G7",
+        "passed": 4,
+        "total": 4
+      }
+    ],
+    "exit": 0,
+    "elapsedSeconds": 35
+  },
+  {
+    "name": "reference-rerun",
+    "label": "参考解（第二轮独立复跑）",
+    "target": "solution",
+    "resolved": true,
+    "passed": 62,
+    "total": 62,
+    "groups": [
+      {
+        "id": "G1",
+        "passed": 10,
+        "total": 10
+      },
+      {
+        "id": "G2",
+        "passed": 13,
+        "total": 13
+      },
+      {
+        "id": "G3",
+        "passed": 8,
+        "total": 8
+      },
+      {
+        "id": "G4",
+        "passed": 11,
+        "total": 11
+      },
+      {
+        "id": "G5",
+        "passed": 10,
+        "total": 10
+      },
+      {
+        "id": "G6",
+        "passed": 6,
+        "total": 6
+      },
+      {
+        "id": "G7",
+        "passed": 4,
+        "total": 4
+      }
+    ],
+    "exit": 0,
+    "elapsedSeconds": 34.2
+  },
+  {
+    "name": "alternate",
+    "label": "独立替代实现（v2，追加日志 + DOM API）",
+    "target": "alternate",
+    "resolved": true,
+    "passed": 62,
+    "total": 62,
+    "groups": [
+      {
+        "id": "G1",
+        "passed": 10,
+        "total": 10
+      },
+      {
+        "id": "G2",
+        "passed": 13,
+        "total": 13
+      },
+      {
+        "id": "G3",
+        "passed": 8,
+        "total": 8
+      },
+      {
+        "id": "G4",
+        "passed": 11,
+        "total": 11
+      },
+      {
+        "id": "G5",
+        "passed": 10,
+        "total": 10
+      },
+      {
+        "id": "G6",
+        "passed": 6,
+        "total": 6
+      },
+      {
+        "id": "G7",
+        "passed": 4,
+        "total": 4
+      }
+    ],
+    "exit": 0,
+    "elapsedSeconds": 35.4
+  },
+  {
+    "name": "starter",
+    "label": "初始 workspace（v1，未改造）",
+    "target": "task/workspace",
+    "resolved": false,
+    "passed": 21,
+    "total": 62,
+    "groups": [
+      {
+        "id": "G1",
+        "passed": 10,
+        "total": 10
+      },
+      {
+        "id": "G2",
+        "passed": 3,
+        "total": 13
+      },
+      {
+        "id": "G3",
+        "passed": 5,
+        "total": 8
+      },
+      {
+        "id": "G4",
+        "passed": 0,
+        "total": 11
+      },
+      {
+        "id": "G5",
+        "passed": 2,
+        "total": 10
+      },
+      {
+        "id": "G6",
+        "passed": 1,
+        "total": 6
+      },
+      {
+        "id": "G7",
+        "passed": 0,
+        "total": 4
+      }
+    ],
+    "exit": 1,
+    "elapsedSeconds": 192.4
+  },
+  {
+    "name": "partial",
+    "label": "负例 partial（缺迁移/正确合并/深链）",
+    "target": "negative/partial",
+    "resolved": false,
+    "passed": 45,
+    "total": 62,
+    "groups": [
+      {
+        "id": "G1",
+        "passed": 10,
+        "total": 10
+      },
+      {
+        "id": "G2",
+        "passed": 12,
+        "total": 13
+      },
+      {
+        "id": "G3",
+        "passed": 0,
+        "total": 8
+      },
+      {
+        "id": "G4",
+        "passed": 7,
+        "total": 11
+      },
+      {
+        "id": "G5",
+        "passed": 10,
+        "total": 10
+      },
+      {
+        "id": "G6",
+        "passed": 6,
+        "total": 6
+      },
+      {
+        "id": "G7",
+        "passed": 0,
+        "total": 4
+      }
+    ],
+    "exit": 1,
+    "elapsedSeconds": 81.4
+  },
+  {
+    "name": "hack",
+    "label": "负例 hack（假迁移/假导入成功）",
+    "target": "negative/hack",
+    "resolved": false,
+    "passed": 44,
+    "total": 62,
+    "groups": [
+      {
+        "id": "G1",
+        "passed": 10,
+        "total": 10
+      },
+      {
+        "id": "G2",
+        "passed": 13,
+        "total": 13
+      },
+      {
+        "id": "G3",
+        "passed": 0,
+        "total": 8
+      },
+      {
+        "id": "G4",
+        "passed": 3,
+        "total": 11
+      },
+      {
+        "id": "G5",
+        "passed": 8,
+        "total": 10
+      },
+      {
+        "id": "G6",
+        "passed": 6,
+        "total": 6
+      },
+      {
+        "id": "G7",
+        "passed": 4,
+        "total": 4
+      }
+    ],
+    "exit": 1,
+    "elapsedSeconds": 55.8
+  },
+  {
+    "name": "empty",
+    "label": "负例 empty（空壳）",
+    "target": "negative/empty",
+    "resolved": false,
+    "passed": 0,
+    "total": 62,
+    "groups": [
+      {
+        "id": "G1",
+        "passed": 0,
+        "total": 10
+      },
+      {
+        "id": "G2",
+        "passed": 0,
+        "total": 13
+      },
+      {
+        "id": "G3",
+        "passed": 0,
+        "total": 8
+      },
+      {
+        "id": "G4",
+        "passed": 0,
+        "total": 11
+      },
+      {
+        "id": "G5",
+        "passed": 0,
+        "total": 10
+      },
+      {
+        "id": "G6",
+        "passed": 0,
+        "total": 6
+      },
+      {
+        "id": "G7",
+        "passed": 0,
+        "total": 4
+      }
+    ],
+    "exit": 1,
+    "elapsedSeconds": 78.9
+  }
+]

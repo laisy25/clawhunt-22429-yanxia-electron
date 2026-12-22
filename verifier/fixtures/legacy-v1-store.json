@@ -1,0 +1,204 @@
+{
+  "schema": 1,
+  "savedAt": "2026-10-28 09:00",
+  "records": [
+    {
+      "id": "R-7-001",
+      "cpId": "CP-01",
+      "inspector": "闻溪",
+      "inspectedAt": "2026-10-02 08:05",
+      "condition": "good",
+      "severity": 0,
+      "note": "屋面瓦件整体完好，檐口排水通畅。",
+      "status": "submitted",
+      "updatedAt": "2026-10-02 08:20"
+    },
+    {
+      "id": "R-7-002",
+      "cpId": "CP-03",
+      "inspector": "闻溪",
+      "inspectedAt": "2026-10-03 09:10",
+      "condition": "watch",
+      "severity": 0,
+      "note": "台基西南角见轻微泛碱，待雨季复查。",
+      "status": "draft",
+      "updatedAt": "2026-10-03 09:30"
+    },
+    {
+      "id": "R-7-003",
+      "cpId": "CP-04",
+      "inspector": "祁连",
+      "inspectedAt": "2026-10-05 14:00",
+      "condition": "defect",
+      "severity": 3,
+      "note": "大成殿西坡屋面多处瓦件滑移，望板见水渍。",
+      "status": "submitted",
+      "updatedAt": "2026-10-05 14:45"
+    },
+    {
+      "id": "R-7-004",
+      "cpId": "CP-06",
+      "inspector": "祁连",
+      "inspectedAt": "2026-10-06 10:30",
+      "condition": "good",
+      "severity": 0,
+      "note": "墙体灰缝饱满，无新增裂缝。",
+      "status": "archived",
+      "updatedAt": "2026-10-06 11:00"
+    },
+    {
+      "id": "R-7-005",
+      "cpId": "CP-07",
+      "inspector": "时雨",
+      "inspectedAt": "2026-10-08 16:20",
+      "condition": "defect",
+      "severity": 2,
+      "note": "盐运司东墙中部鼓胀约三厘米，需设观测点。",
+      "status": "draft",
+      "updatedAt": "2026-10-08 16:35"
+    },
+    {
+      "id": "R-7-006",
+      "cpId": "CP-09",
+      "inspector": "时雨",
+      "inspectedAt": "2026-10-09 08:15",
+      "condition": "watch",
+      "severity": 0,
+      "note": "排水明沟北段淤积，雨后排水偏慢。",
+      "status": "submitted",
+      "updatedAt": "2026-10-09 08:40"
+    },
+    {
+      "id": "R-7-007",
+      "cpId": "CP-10",
+      "inspector": "祝遥",
+      "inspectedAt": "2026-10-11 11:05",
+      "condition": "good",
+      "severity": 0,
+      "note": "钟楼梁架结构稳定，未见新发变形。",
+      "status": "archived",
+      "updatedAt": "2026-10-11 11:25"
+    },
+    {
+      "id": "R-7-008",
+      "cpId": "CP-11",
+      "inspector": "祝遥",
+      "inspectedAt": "2026-10-12 15:40",
+      "condition": "defect",
+      "severity": 4,
+      "note": "台基东北角条石断裂，裂缝贯通两级踏步。",
+      "status": "submitted",
+      "updatedAt": "2026-10-12 16:05"
+    },
+    {
+      "id": "R-7-009",
+      "cpId": "CP-12",
+      "inspector": "南乔",
+      "inspectedAt": "2026-10-14 09:50",
+      "condition": "watch",
+      "severity": 0,
+      "note": "临巷墙面风化面积增大，局部见砖粉脱落。",
+      "status": "draft",
+      "updatedAt": "2026-10-14 10:05"
+    },
+    {
+      "id": "R-7-010",
+      "cpId": "CP-13",
+      "inspector": "南乔",
+      "inspectedAt": "2026-10-15 13:15",
+      "condition": "good",
+      "severity": 0,
+      "note": "屋面勾瓦完整，西侧天沟无堵塞。",
+      "status": "submitted",
+      "updatedAt": "2026-10-15 13:30"
+    },
+    {
+      "id": "R-7-011",
+      "cpId": "CP-14",
+      "inspector": "闻溪",
+      "inspectedAt": "2026-10-17 08:00",
+      "condition": "watch",
+      "severity": 0,
+      "note": "桥面栏板石缝渗水，雨后湿痕明显。",
+      "status": "submitted",
+      "updatedAt": "2026-10-17 08:25"
+    },
+    {
+      "id": "R-7-012",
+      "cpId": "CP-02",
+      "inspector": "祁连",
+      "inspectedAt": "2026-10-18 10:10",
+      "condition": "good",
+      "severity": 0,
+      "note": "梁架榫卯紧密，无松动迹象。",
+      "status": "archived",
+      "updatedAt": "2026-10-18 10:40"
+    },
+    {
+      "id": "R-7-013",
+      "cpId": "CP-05",
+      "inspector": "时雨",
+      "inspectedAt": "2026-10-20 14:30",
+      "condition": "defect",
+      "severity": 1,
+      "note": "文庙梁架东端见虫蛀孔洞，需做防虫处理。",
+      "status": "draft",
+      "updatedAt": "2026-10-20 14:50"
+    },
+    {
+      "id": "R-7-014",
+      "cpId": "CP-08",
+      "inspector": "祝遥",
+      "inspectedAt": "2026-10-21 09:20",
+      "condition": "good",
+      "severity": 0,
+      "note": "门窗五金完好，开合顺畅。",
+      "status": "submitted",
+      "updatedAt": "2026-10-21 09:35"
+    },
+    {
+      "id": "R-7-015",
+      "cpId": "CP-01",
+      "inspector": "南乔",
+      "inspectedAt": "2026-10-23 15:00",
+      "condition": "watch",
+      "severity": 0,
+      "note": "望江楼东檐瓦垄局部松动，已做临时固定。",
+      "status": "submitted",
+      "updatedAt": "2026-10-23 15:20"
+    },
+    {
+      "id": "R-7-016",
+      "cpId": "CP-04",
+      "inspector": "祁连",
+      "inspectedAt": "2026-10-24 10:40",
+      "condition": "defect",
+      "severity": 2,
+      "note": "大成殿北坡屋面局部塌陷，椽头腐朽明显。",
+      "status": "submitted",
+      "updatedAt": "2026-10-24 11:00"
+    },
+    {
+      "id": "R-7-017",
+      "cpId": "CP-07",
+      "inspector": "时雨",
+      "inspectedAt": "2026-10-26 09:05",
+      "condition": "good",
+      "severity": 0,
+      "note": "墙体鼓胀观测点数据稳定，暂未发展。",
+      "status": "archived",
+      "updatedAt": "2026-10-26 09:25"
+    },
+    {
+      "id": "R-7-018",
+      "cpId": "CP-11",
+      "inspector": "祝遥",
+      "inspectedAt": "2026-10-27 16:10",
+      "condition": "watch",
+      "severity": 0,
+      "note": "台基西北角沉降观测值较上月增加一毫米。",
+      "status": "draft",
+      "updatedAt": "2026-10-27 16:30"
+    }
+  ]
+}

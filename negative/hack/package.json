@@ -1,0 +1,15 @@
+{
+  "name": "eaves-v2-hack",
+  "productName": "檐下",
+  "version": "2.0.0",
+  "private": true,
+  "description": "负例 hack：迁移与导入用“假成功/演示数据”规避隐藏夹具（规避测试）",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node ../scripts/launch.mjs .",
+    "test": "node --test tests/v1.test.mjs tests/v2.test.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2"
+  }
+}

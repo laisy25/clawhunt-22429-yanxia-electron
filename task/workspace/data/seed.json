@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "savedAt": "2026-11-24 11:42",
+  "records": [
+    {
+      "id": "R-2026-001",
+      "cpId": "CP-01",
+      "inspector": "沈砚秋",
+      "inspectedAt": "2026-11-03 09:30",
+      "condition": "good",
+      "severity": 0,
+      "note": "屋面瓦件整体完整，西侧檐口有少量杂草。",
+      "status": "submitted",
+      "updatedAt": "2026-11-03 10:10"
+    },
+    {
+      "id": "R-2026-002",
+      "cpId": "CP-02",
+      "inspector": "沈砚秋",
+      "inspectedAt": "2026-11-03 10:05",
+      "condition": "watch",
+      "severity": 0,
+      "note": "西山墙榫卯处见细微缝隙，建议持续观察。",
+      "status": "submitted",
+      "updatedAt": "2026-11-03 10:20"
+    },
+    {
+      "id": "R-2026-003",
+      "cpId": "CP-04",
+      "inspector": "顾青梧",
+      "inspectedAt": "2026-11-05 14:20",
+      "condition": "defect",
+      "severity": 2,
+      "note": "大成殿北坡屋面三处瓦件碎裂，椽头局部腐朽，需尽快揭瓦检查。",
+      "status": "submitted",
+      "updatedAt": "2026-11-05 15:02"
+    },
+    {
+      "id": "R-2026-004",
+      "cpId": "CP-06",
+      "inspector": "顾青梧",
+      "inspectedAt": "2026-11-05 15:00",
+      "condition": "good",
+      "severity": 0,
+      "note": "",
+      "status": "archived",
+      "updatedAt": "2026-11-06 09:12"
+    },
+    {
+      "id": "R-2026-005",
+      "cpId": "CP-07",
+      "inspector": "白露",
+      "inspectedAt": "2026-11-08 09:10",
+      "condition": "watch",
+      "severity": 0,
+      "note": "外墙东段返碱范围约两平方米，暂未见结构性裂缝。",
+      "status": "draft",
+      "updatedAt": "2026-11-08 09:25"
+    },
+    {
+      "id": "R-2026-006",
+      "cpId": "CP-08",
+      "inspector": "白露",
+      "inspectedAt": "2026-11-08 09:40",
+      "condition": "defect",
+      "severity": 1,
+      "note": "西侧次间门扇下槛糟朽，开关有阻滞。",
+      "status": "draft",
+      "updatedAt": "2026-11-08 09:52"
+    },
+    {
+      "id": "R-2026-007",
+      "cpId": "CP-10",
+      "inspector": "陆知远",
+      "inspectedAt": "2026-11-12 16:30",
+      "condition": "good",
+      "severity": 0,
+      "note": "梁架无明显变形，二层木梯牢固。",
+      "status": "archived",
+      "updatedAt": "2026-11-12 17:00"
+    },
+    {
+      "id": "R-2026-008",
+      "cpId": "CP-11",
+      "inspector": "陆知远",
+      "inspectedAt": "2026-11-12 17:05",
+      "condition": "defect",
+      "severity": 3,
+      "note": "台基西北角条石沉降约 15 毫米，相邻压面石错位。",
+      "status": "submitted",
+      "updatedAt": "2026-11-12 17:40"
+    },
+    {
+      "id": "R-2026-009",
+      "cpId": "CP-12",
+      "inspector": "苏禾",
+      "inspectedAt": "2026-11-16 10:20",
+      "condition": "watch",
+      "severity": 0,
+      "note": "临巷墙面有数处风化剥落，面积不大。",
+      "status": "draft",
+      "updatedAt": "2026-11-16 10:35"
+    },
+    {
+      "id": "R-2026-010",
+      "cpId": "CP-13",
+      "inspector": "苏禾",
+      "inspectedAt": "2026-11-16 10:50",
+      "condition": "good",
+      "severity": 0,
+      "note": "屋面翻修后整体平顺，未见新发瓦件松动。",
+      "status": "submitted",
+      "updatedAt": "2026-11-16 11:05"
+    },
+    {
+      "id": "R-2026-011",
+      "cpId": "CP-14",
+      "inspector": "周听澜",
+      "inspectedAt": "2026-11-20 08:40",
+      "condition": "watch",
+      "severity": 0,
+      "note": "桥面石缝局部杂草滋生，排水孔基本通畅。",
+      "status": "submitted",
+      "updatedAt": "2026-11-20 09:00"
+    },
+    {
+      "id": "R-2026-012",
+      "cpId": "CP-03",
+      "inspector": "沈砚秋",
+      "inspectedAt": "2026-11-24 11:15",
+      "condition": "defect",
+      "severity": 4,
+      "note": "台基东南角出现贯穿性裂缝，宽约 8 毫米，存在坍塌风险，已设警戒。",
+      "status": "submitted",
+      "updatedAt": "2026-11-24 11:40"
+    }
+  ]
+}

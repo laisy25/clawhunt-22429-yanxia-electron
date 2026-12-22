@@ -1,0 +1,15 @@
+﻿{
+  "name": "eaves-v2-alternate",
+  "productName": "檐下",
+  "version": "2.0.0",
+  "private": true,
+  "description": "檐下 v2 独立替代实现：追加日志持久化 + DOM API 渲染 + 独立校验/合并/菜单实现（用于验证「不同正确实现均通过」）",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node ../scripts/launch.mjs .",
+    "test": "node --test tests/v1.test.mjs"
+  },
+  "devDependencies": {
+    "electron": "45.8.2"
+  }
+}
